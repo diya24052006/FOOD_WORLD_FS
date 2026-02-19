@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#ff8a65,#ff7043);
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#ff9800;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff8f0;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffcc80;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffd180;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#ff9800;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🍹 Drinks & Beverages</h1>
+  <p>Relax with coffee, tea & refreshing drinks</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      ☕ Tea
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Masala Chai')">
+            Masala Chai <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Ginger Tea')">
+            Ginger Tea<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Lemon Tea')">
+            Lemon Tea<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Elaichi Tea')">
+            Elaichi Tea <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Green Tea')">
+            Green Tea<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Herbal Tea')">
+            Herbal Tea<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Kashmiri Kahwa')">
+            Kashmiri Kahwa<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Noon Chai')">
+            Noon Chai<span></span>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    
+    
+        <div class="dish" onclick="toggleDropdown(this)">
+          ☕ Coffee
+          <div class="dropdown">
+            <ul>
+              <li class="recipe-item" onclick="openModal(event,'Filter Coffee')">
+                Filter Coffee<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Cappuccino')">
+                Cappuccino<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Latte')">
+                Latte<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Espresso')">
+                Espresso<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Mocha')">
+                Mocha<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Black Coffee')">
+                Black Coffee<span></span>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+    
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🔥Traditional Hot Drinks
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Haldi Doodh')">
+            Haldi Doodh<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Badam Milk')">
+            Badam Milk (Hot Almond Milk)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Masala Doodh')">
+            Masala Doodh<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Adrak-Tulsi Kadha')">
+            Adrak-Tulsi Kadha (Immunity Booster)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Paanakam')">
+            Paanakam (Jaggery Nectar - South Indian)<span></span>
+          </li>
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🧊Cold Coffee & Tea
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Cold Coffee')">
+            Cold Coffee<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Iced Latte')">
+            Iced Latte<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Iced Mocha')">
+            Iced Mocha<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Iced Tea')">
+            Iced Tea (Lemon / Peach)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Vietnamese Cold Coffee')">
+            Vietnamese Cold Coffee<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Cold Brew Coffee')">
+            Cold Brew Coffee<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Thai Iced Tea')">
+            Thai Iced Tea<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Frappuccino')">
+            Frappuccino (Caramel/Hazelnut)<span></span>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥤 Coolers & Soft Drinks
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Lemon Soda')">
+            Lemon Soda</li>
+          <li class="recipe-item" onclick="openModal(event,'Virgin Mojito')">
+            Virgin Mojito<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Blue Lagoon')">
+            Blue Lagoon<span></span>
+          </li>
+          
+          <li class="recipe-item" onclick="openModal(event,'Cola / Orange Soda')">
+            Cola / Orange Soda<span></span>
+          </li>          
+          
+        </ul>
+      </div>
+    </div>
+  
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥤 Milkshakes
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Chocolate Shake')">
+            Chocolate Shake</li>
+          <li class="recipe-item" onclick="openModal(event,'Vanilla Shake')">
+            Vanilla Shake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Strawberry Shake')">
+            Strawberry Shake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Oreo Shake')">
+            Oreo Shake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Mango Shake')">
+            Mango Shake<span></span>
+          </li>  
+          <li class="recipe-item" onclick="openModal(event,'Mixed Fruit Shake')">
+            Mixed Fruit Shake<span></span>
+          </li>            
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🌿 Health & Detox
+      <div class="dropdown">
+        <li class="recipe-item" onclick="openModal(event,'Cucumber Mint Water')">
+          Cucumber Mint Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Lemon Honey Water')">
+          Lemon Honey Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Detox Green Water')">
+          Detox Green Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Apple Cider Vinegar Drink')">
+          Apple Cider Vinegar Drink<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Coconut Water')">
+          Coconut Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Beetroot Juice')">
+          Beetroot Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Pomegranate Juice')">
+          Pomegranate Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Fennel Water')">
+          Fennel Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Jeera Water')">
+          Jeera Water<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Ginger Water')">
+          Ginger Water<span></span>
+        </li>
+                 
+
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥤 STREET DRINKS & COOLERS
+      <div class="dropdown">
+        <li class="recipe-item" onclick="openModal(event,'Orange Juice')">
+          Orange Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Watermelon Juice')">
+          Watermelon Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Pineapple Juice')">
+          Pineapple Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Grape Juice')">
+          Grape Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Sweet Lime (Mosambi) Juice')">
+          Sweet Lime (Mosambi) Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Carrot Juice')">
+          Carrot Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Tomato Juice')">
+          Tomato Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Spinach Juice')">
+          Spinach Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Carrot-Beet Juice')">
+          Carrot-Beet Juice<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'ABC Juice (Apple-Beet-Carrot)')">
+          ABC Juice (Apple-Beet-Carrot)<span></span>
+        </li>
+  
+                 
+
+        </ul>
+      </div>
+    </div>
+    <div class="dish" onclick="toggleDropdown(this)">
+      ❄️ SPECIAL & FUN DRINKS
+      <div class="dropdown">
+        <li class="recipe-item" onclick="openModal(event,'Bubble Tea')">
+          Bubble Tea<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Flavored Milk')">
+          Flavored Milk<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Ice Slush')">
+          Ice Slush<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Soda Float')">
+          Soda Float<span></span>
+        </li>
+        
+        <li class="recipe-item" onclick="openModal(event,'Chocolate Milk')">
+          Chocolate Milk<span></span>
+        </li>       
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      <div class="dish-title">🍹 MOCKTAILS (NON-ALCOHOLIC)</div>
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Lemon Mojito')">
+            Lemon Mojito<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Orange Spritzer')">
+            Orange Spritzer<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Strawberry Fizz')">
+            Strawberry Fizz<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Watermelon Cooler')">
+            Watermelon Cooler<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Mango Punch')">
+            Mango Punch<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Mint Cooler')">
+            Mint Cooler<span></span>
+          </li>
+    
+          <li class="recipe-item" onclick="openModal(event,'Green Apple Mojito')">
+            Green Apple Mojito<span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggleDropdown(card){
+    const drop = card.querySelector(".dropdown");
+    drop.style.display = drop.style.display === "block" ? "none" : "block";
+  }
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Masala Chai": [ "Water & Milk (Standard 1:1 ratio)", 
+"Strong CTC Tea Leaves", 
+"Chai Masala (Cinnamon, Cloves, Peppercorns, Cardamom, Dry Ginger)", 
+"Sugar", 
+"Fresh Mint or Tulsi Leaves (Optional)" ],
+
+"Ginger Tea": [ "Water & Milk", 
+"Tea Leaves", 
+"Fresh Ginger (Crushed or Grated - plenty of it)", 
+"Sugar", 
+"Note: Boil the ginger in water first to extract the heat before adding milk." ],
+
+"Elaichi Tea": [ "Water & Milk", 
+"Tea Leaves", 
+"Green Cardamom (Freshly crushed pods)", 
+"Sugar", 
+"Note: Keep it simple to let the aroma of the cardamom shine." ],
+
+"Lemon Tea": [ "Water", 
+"Light Tea Leaves or Tea Bag", 
+"Fresh Lemon Juice", 
+"Honey or Sugar", 
+"Fresh Ginger (Optional)", 
+"Mint Leaves (for freshness)" ],
+
+"Green Tea": [ "Water (Heated to 80°C - not boiling)", 
+"Green Tea Leaves or Matcha", 
+"Honey (Optional)", 
+"Note: Steeping for only 2-3 minutes prevents bitterness." ],
+
+"Herbal Tea": [ "Water", 
+"Tulsi (Holy Basil)", 
+"Cinnamon Stick", 
+"Black Peppercorns", 
+"Fresh Turmeric or Powder", 
+"Honey & Lemon (added at the end)" ],
+
+"Kashmiri Kahwa": [ "Kashmiri Green Tea Leaves", 
+"Saffron (Kesar) strands", 
+"Cinnamon Stick", 
+"Green Cardamom", 
+"Slivered Almonds (The signature crunch)", 
+"Honey or Sugar", 
+"Rose Petals (Dried - optional)" ],
+
+"Haldi Doodh": [ "Full-Cream Milk", 
+"Fresh Turmeric (Grated) or Pure Turmeric Powder", 
+"Black Peppercorns (Crushed - helps in curcumin absorption)", 
+"Cinnamon Stick", 
+"Honey or Jaggery (added at the end)", 
+"A drop of Ghee (Optional, for throat soothing)" ],
+
+"Badam Milk": [ "Full-Cream Milk", 
+"Almonds (Blanched, peeled, and ground to a paste)", 
+"Saffron (Kesar) strands", 
+"Cardamom Powder", 
+"Sugar", 
+"Slivered Pistachios (for garnish)" ],
+
+"Masala Doodh": [ "Milk", 
+"Milk Masala (Powdered mix of Cashews, Almonds, and Pistachios)", 
+"Nutmeg (Jayphal) - A small pinch", 
+"Cardamom Powder", 
+"Saffron", 
+"Sugar" ],
+
+"Adrak-Tulsi Kadha": [ "Water", 
+"Fresh Ginger (Crushed)", 
+"Tulsi (Holy Basil) Leaves", 
+"Black Peppercorns", 
+"Clove (Laung)", 
+"Cinnamon Stick", 
+"Honey", 
+"Lemon Juice" ],
+
+"Noon Chai": [ "Special Green Tea Leaves (Kashmiri)", 
+"Baking Soda (Key for the chemical reaction to turn it pink)", 
+"Water", 
+"Milk", 
+"Salt (Traditional version is salty, not sweet)",
+"Cream (Malai)", 
+"Crushed Pistachios & Walnuts" ],
+
+"Paanakam": [ "Water", 
+"Jaggery (Gud)", 
+"Dry Ginger Powder (Saunth)", 
+"Cardamom Powder", 
+"Black Pepper Powder", 
+"Lemon Juice", 
+"Note: While often served cold, it is traditionally prepared with warm water to dissolve the jaggery." ],
+
+"Filter Coffee": [ "Dark Roasted Coffee Powder (Mix of Arabica/Robusta & Chicory)", 
+"Full-Fat Milk (Frothy & Boiled)", 
+"Sugar", 
+"Water (to brew the 'decoction')", 
+"Special Equipment: Stainless Steel Coffee Filter" ],
+
+"Espresso": [ "Finely Ground Coffee Beans", 
+"High-Pressure Hot Water", 
+"The 'Crema' (The golden-brown froth on top)" ],
+
+"Black Coffee": [ "Freshly Ground Coffee Beans", 
+"Hot Water", 
+"Sugar or Jaggery (Optional)", 
+"Note: Can be brewed via French Press, Pour-over, or Drip." ],
+
+"Cappuccino": [ "Single or Double Shot of Espresso", 
+"Steamed Milk", 
+"Thick Milk Foam (Equal parts Espresso, Steamed Milk, and Foam)", 
+"Cocoa Powder or Cinnamon (for dusting)" ],
+
+"Latte": [ "Espresso", 
+"Large portion of Steamed Milk", 
+"Small layer of Micro-foam on top", 
+"Note: A 'Latte' is milkier and smoother than a Cappuccino." ],
+
+"Mocha": [ "Espresso", 
+"Chocolate Syrup or Cocoa Powder", 
+"Steamed Milk", 
+"Whipped Cream (Optional garnish)", 
+"Chocolate Shavings" ],
+
+"Cold Coffee": [ "Instant Coffee or Espresso Shot", 
+"Chilled Full-Cream Milk", 
+"Sugar", 
+"Ice Cubes", 
+"Vanilla Ice Cream (Optional, for a thick shake texture)", 
+"Chocolate Syrup (for drizzling)" ],
+
+"Iced Latte": [ "Double Shot of Espresso (Chilled)", 
+"Cold Milk", 
+"Ice Cubes", 
+"Simple Syrup or Vanilla Syrup", 
+"Note: Unlike blended coffee, this is layered and served over ice." ],
+
+"Iced Mocha": [ "Espresso Shot", 
+"Dark Chocolate Sauce or Cocoa Powder", 
+"Cold Milk", 
+"Ice Cubes", 
+"Whipped Cream (Top layer)" ],
+
+"Iced Tea": [ "Black Tea Brew (Cooled)", 
+"Lemon Juice or Peach Syrup/Puree", 
+"Cold Water & Plenty of Ice", 
+"Fresh Mint Leaves", 
+"Sugar or Honey", 
+"Fresh Lemon or Peach Slices (for garnish)" ],
+"Vietnamese Cold Coffee": [ "Strong Dark Roast Coffee (Phin filtered or Espresso)", 
+"Condensed Milk (The star ingredient)", 
+"Crushed Ice", 
+"Note: This is incredibly creamy and sweet." ],
+
+"Cold Brew Coffee": [ "Coarsely Ground Coffee Beans", 
+"Cold Water", 
+"Steeping Time: 12–24 hours", 
+"Note: This is never heated, resulting in a low-acid, super smooth flavor." ],
+
+"Thai Iced Tea": [ "Thai Tea Mix (Black tea with star anise and cardamom)", 
+"Boiling Water", 
+"Sugar", 
+"Evaporated Milk or Coconut Milk (poured on top)", 
+"Ice" ],
+
+"Frappuccino": [ "Coffee Base", 
+"Milk", "Ice (Blended until slushy)", 
+"Caramel or Hazelnut Syrup", 
+"Whipped Cream & Drizzle" ],
+
+"Lemon Soda": [ "Fresh Lemon Juice", 
+"Club Soda (Chilled)", 
+"Sugar Syrup (for Sweet) or Black Salt (for Salted)", 
+"Roasted Cumin Powder (for 'Masala' version)", 
+"Ice Cubes", 
+"Mint Leaves (for garnish)" ],
+
+"Fennel Water": [ "Dried Fennel Seeds (Saunf)", 
+"Filtered Water", 
+"Black Salt (Kala Namak - for digestion)", 
+"Mishri (Rock Sugar - Optional for sweetness)", 
+"Fresh Mint Leaves (Optional for garnish)", 
+"A squeeze of Lemon (Optional for tang)" ],
+
+"Virgin Mojito": [ "Fresh Mint Leaves (Abundant)",
+"Lemon Wedges (Muddled)", 
+"Simple Syrup or Cane Sugar", 
+"Club Soda", 
+"Crushed Ice (Essential for the classic look)", 
+"Splash of Sprite/7-Up (Optional, for extra sweetness)" ],
+
+"Blue Lagoon": [ "Blue Curacao Syrup", 
+"Lemon Juice", 
+"Lemon-Lime Soda (Sprite or 7-Up)", 
+"Club Soda", 
+"Maraschino Cherry & Lemon Slice (for garnish)", 
+"Plenty of Ice" ],
+
+"Cola / Orange Soda": [ "Cola or Orange Concentrate/Syrup", 
+"Highly Carbonated Water", 
+"Ice Cubes", 
+"Tip: Serve with a wedge of lemon and a pinch of Chaat Masala to make it 'Masala Cola'." ],
+
+"Chocolate Shake": [ "Chilled Full-Cream Milk", 
+"Chocolate Ice Cream (or Vanilla)", 
+"Cocoa Powder or Melted Chocolate", 
+"Chocolate Syrup", 
+"Whipped Cream (for topping)", "Chocolate Shavings" ],
+
+"Vanilla Shake": [ "Chilled Milk", 
+"Vanilla Bean Ice Cream (Premium quality is best)", 
+"Vanilla Extract", 
+"Sugar (Optional, as ice cream is sweet)",
+"A pinch of Salt (to balance the sweetness)" ],
+
+"Oreo Shake": [ "Oreo Biscuits (Crushed)", 
+"Vanilla Ice Cream", 
+"Chilled Milk", 
+"Chocolate Sauce", 
+"Extra Oreo crumbs (for garnish)" ],
+
+
+"Mango Shake": [ "Ripe Mango Pulp (Alphonso or Kesar)", 
+"Chilled Full-Cream Milk", 
+"Sugar (Adjust based on mango sweetness)", 
+"Ice Cubes", "Optional: A scoop of Vanilla ice cream for 'Mango Mastani' style", 
+"Chopped Nuts (for crunch)" ],
+
+"Mixed Fruit Shake": [ "Assorted Fruit Mix (Banana, Apple, Chikoo, Papaya)", 
+"Chilled Milk", 
+"Sugar or Honey", 
+"Vanilla Essence", 
+"Mixed Nuts & Raisins (to make it a 'Dry Fruit' shake style)" ], 
+
+"Strawberry Shake": [ "Fresh Strawberries (Hulled) or Strawberry Pulp", 
+"Chilled Milk", 
+"Strawberry Ice Cream", 
+"A drop of Lemon Juice (to brighten the fruit flavor)", 
+"Sugar" ],
+
+"Cucumber Mint Water": [ "Chilled Water", 
+"Cucumber (Thinly sliced)", 
+"Fresh Mint Leaves (Slapped to release oils)", 
+"Lemon Slices", 
+"Ice Cubes" ],
+
+"Lemon Honey Water": [ "Lukewarm Water (Not boiling, to preserve honey enzymes)", 
+"Half a Fresh Lemon (Squeezed)", 
+"Organic Honey", 
+"A pinch of Cinnamon (Optional, for metabolism)" ],
+
+"Detox Green Water": [ "Water", 
+"Cucumber Slices", 
+"Green Apple Slices", 
+"Spinach Leaves (Optional infusion)", 
+"Ginger Slices", 
+"Lemon & Mint" ],
+
+"Apple Cider Vinegar Drink": [ "Water (Room temperature or warm)", 
+"Raw Apple Cider Vinegar (with 'The Mother')", 
+"Lemon Juice", 
+"A pinch of Cayenne Pepper (to kickstart metabolism)", 
+"Honey or Stevia (to balance acidity)" ],
+
+"Coconut Water": [ "Fresh Tender Coconut Water", 
+"Fresh Coconut Meat (Malai - optional)", 
+"Mint Leaves (for extra freshness)", 
+"Serve: Chilled naturally in the shell." ],
+
+"Beetroot Juice": [ "Fresh Beetroot (Peeled and juiced)", 
+"Carrot (for sweetness)", 
+"Ginger (for a spicy kick)", 
+"Lemon Juice (to help iron absorption)", 
+"A pinch of Black Salt" ],
+
+"Pomegranate Juice": [ "Fresh Pomegranate Arils", 
+"A squeeze of Lime", 
+"Pinch of Roasted Cumin Powder", 
+"Black Salt (to enhance the natural sweetness)" ],
+"Fennel Water (Saunf Water)": [ "Water", 
+"Fennel Seeds (Soaked overnight or boiled and cooled)", 
+"Mishri (Rock sugar - optional for cooling)", 
+"Note: Excellent for reducing bloating." ],
+
+"Jeera Water": [ "Water", 
+"Cumin Seeds (Boiled until water turns yellow)", 
+"Lemon Juice", 
+"Black Salt", 
+"Note: A famous traditional remedy for digestion." ],
+
+"Ginger Water": [ "Water (Warm or Hot)", 
+"Fresh Ginger (Sliced or crushed)", 
+"Honey", 
+"Lemon", 
+"Note: Best consumed in the morning to soothe the stomach." ],
+
+"Orange Juice": [ "Fresh Oranges (Valencia or Nagpur)", 
+"A pinch of Black Salt (Optional, to cut acidity)", 
+"Ice Cubes", 
+"Note: Best served with some pulp for fiber." ],
+
+"Watermelon Juice": [ "Fresh Watermelon Chunks (Seeds removed)", 
+"Fresh Mint Leaves", 
+"A squeeze of Lime", 
+"Pinch of Black Salt or Chaat Masala", 
+"Note: Do not add water; watermelon is 92% water already." ],
+
+"Pineapple Juice": [ "Fresh Pineapple (Peeled and cored)", 
+"Ginger (A small slice for a spicy kick)", 
+"Black Salt", 
+"Sugar or Honey (Only if the fruit is too tart)" ],
+
+"Grape Juice": [ "Black or Green Grapes", 
+"Lemon Juice", 
+"Pinch of Salt", 
+"Note: Cold-pressing is best to avoid the bitter taste from crushed seeds." ],
+
+"Sweet Lime (Mosambi) Juice": [ "Fresh Mosambi (Sweet Lime)", 
+"Black Salt (Kala Namak)", 
+"Roasted Cumin Powder (Optional)", 
+"Note: Drink immediately! Mosambi juice turns bitter if left sitting for more than 5–10 minutes." ],
+
+"Carrot Juice": [ "Fresh Carrots (Red or Orange variety)", 
+"Ginger (A 1-inch piece for warmth)", 
+"Lemon Juice (Prevents oxidation/browning)", 
+"A pinch of Black Salt" ],
+
+"Tomato Juice": [ "Ripe Red Tomatoes (Blanched for a smoother texture)", 
+"Celery Stalk (Optional, for a savory depth)", 
+"Black Pepper Powder", 
+"Sea Salt", 
+"A dash of Lemon Juice" ],
+
+"Spinach Juice": [ "Fresh Spinach Leaves (Washed thoroughly)", 
+"Green Apple or Pear (Essential to mask the earthy taste)", 
+"Cucumber (For high water content)", 
+"Lemon Juice", 
+"Mint Leaves (For a refreshing aroma)" ],
+
+"Carrot-Beet Juice": [ "Carrots (2 medium)", 
+"Beetroot (1 small)", 
+"Fresh Ginger", 
+"Lemon Juice", 
+"A pinch of Roasted Cumin Powder (to aid digestion)" ],
+
+"ABC Juice (Apple-Beet-Carrot)": [ "1 Crisp Apple (Fuji or Gala)", 
+"1/2 Medium Beetroot", 
+"1 Large Carrot", 
+"Lemon Juice", 
+"A pinch of Pink Himalayan Salt", 
+"Small piece of Ginger (Optional)" ],
+
+"Bubble Tea": [
+  "Tapioca Pearls (Boba)",
+  "Brown Sugar Syrup (to coat the pearls)",
+  "Strong Brewed Tea (Black, Green, or Taro)",
+  "Milk or Non-Dairy Creamer",
+  "Ice Cubes",
+  "Sweetener (Honey or Simple Syrup)"
+],
+
+"Flavored Milk": [
+  "Full-Cream Milk (Chilled)",
+  "Flavoring Syrup (Rose water, Almond extract, or Pistachio mix)",
+  "Finely Chopped Nuts",
+  "Sugar (if not using syrup)",
+  "Edible Food Coloring (Optional, for that vibrant look)"
+],
+
+"Ice Slush": [
+  "Crushed Ice (Fine 'snow' texture)",
+  "Fruit Syrup or Concentrated Juice (Blue Curacao, Mango, or Cola)",
+  "A splash of Citric Acid or Lemon Juice (for tanginess)",
+  "Sugar Syrup"
+],
+
+"Soda Float": [
+  "Chilled Carbonated Soda (Cola or Root Beer are classics)",
+  "Premium Vanilla Ice Cream (A large scoop)",
+  "Chocolate or Caramel Drizzle (for garnish)",
+  "Note: The 'fizz' happens when the ice cream meets the carbonation!"
+],
+
+"Chocolate Milk": [
+  "Chilled Milk",
+  "Cocoa Powder or Chocolate Syrup",
+  "A tiny pinch of Salt (intensifies the chocolate)",
+  "Sugar",
+  "Optional: Malt powder (like Horlicks/Milo) for extra depth"
+],
+
+"Lemon Mojito": [
+  "Fresh Mint Leaves",
+  "Lemon Wedges (Muddled)",
+  "Simple Syrup or Brown Sugar",
+  "Club Soda",
+  "Crushed Ice",
+  "A splash of Sprite (Optional, for extra sweetness)"
+],
+
+"Orange Spritzer": [
+  "Fresh Orange Juice (Chilled)",
+  "Sparkling Water or Club Soda",
+  "Orange Zest or Slices",
+  "A hint of Cranberry Juice (for a sunset color effect)",
+  "Fresh Rosemary or Mint (for garnish)"
+],
+
+"Strawberry Fizz": [
+  "Strawberry Puree or Muddled Fresh Strawberries",
+  "Lemon-Lime Soda (7-Up or Sprite)",
+  "Lime Juice",
+  "Ice Cubes",
+  "Sliced Strawberries (for garnish)"
+],
+
+"Watermelon Cooler": [
+  "Fresh Watermelon Juice",
+  "Fresh Mint Leaves",
+  "Lime Juice",
+  "Pinch of Black Salt",
+  "Club Soda (to top it off)",
+  "Watermelon Wedges (for garnish)"
+],
+
+"Mango Punch": [
+  "Mango Pulp or Juice",
+  "Pineapple Juice",
+  "Orange Juice",
+  "Grenadine (for sweetness and color)",
+  "Sparkling Water",
+  "Fruit Skewers (for garnish)"
+],
+
+"Mint Cooler": [
+  "Fresh Mint Extract (Blended and strained)",
+  "Cucumber Juice or Slices",
+  "Lime Juice",
+  "Sugar Syrup",
+  "Chilled Water or Soda",
+  "Plenty of Ice"
+],
+
+"Green Apple Mojito": [
+  "Green Apple Syrup or Fresh Green Apple Juice",
+  "Muddled Mint Leaves",
+  "Lemon Wedges",
+  "Club Soda",
+  "Green Apple Slices (for garnish)",
+  "Crushed Ice"
+]
+
+
+  };
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + "recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+  </script>
+  
+
+</body>
+</html>

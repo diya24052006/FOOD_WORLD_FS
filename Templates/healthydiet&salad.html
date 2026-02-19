@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#f4fbf7;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#66bb6a,#43a047);
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#43a047;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#e8f5e9;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#c8e6c9;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#43a047;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #c8e6c9;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#43a047;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🥗 Healthy Diet & Salads</h1>
+  <p>Eat clean • Stay fit • Feel fresh</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+    <div class="dish" onclick="toggle(this)">
+      🥬 Green Salads
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Garden Fresh Salad')">
+            Garden Fresh Salad
+            <span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Spinach & Cucumber Salad')">
+            Spinach & Cucumber Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Avocado Green Salad')">
+            Avocado Green Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Leafy Detox Salad')">
+            Leafy Detox Salad<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggle(this)">
+      🥕 Vegetable Salads
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Carrot Beetroot Salad')">Carrot Beetroot Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Tomato Onion Salad')">Tomato Onion Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Sprouts Vegetable Salad')">Sprouts Vegetable Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Cabbage & Capsicum Salad')">Cabbage & Capsicum Salad<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggle(this)">
+      🍎 Fruit Salads
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Seasonal Fruit Bowl')">Seasonal Fruit Bowl<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Apple Pomegranate Salad')">Apple Pomegranate Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Tropical Fruit Mix')">Tropical Fruit Mix<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Yogurt Fruit Salad')">Yogurt Fruit Salad<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggle(this)">
+      🥣 Protein-Rich Diet
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Sprouts Bowl')">Sprouts Bowl<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Chickpea Salad')">Chickpea Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Paneer Protein Bowl')">Paneer Protein Bowl<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Lentil & Bean Salad')">Lentil & Bean Salad<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggle(this)">
+      🌱 Vegan & Jain Healthy Meals
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Quinoa Vegetable Bowl')">Quinoa Vegetable Bowl<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Millet Salad')">Millet Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Fruit & Nut Mix')">Fruit & Nut Mix<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Steamed Veg Plate')">Steamed Veg Plate<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="dish" onclick="toggle(this)">
+      🔥 Detox & Weight Loss
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Cucumber Lemon Salad')">Cucumber Lemon Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Low-Carb Veg Bowl')">Low-Carb Veg Bowl<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Fiber Detox Salad')">Fiber Detox Salad<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Boiled Veg Platter')">Boiled Veg Platter<span></span></li>
+        </ul>
+      </div>
+    </div>
+          
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#66bb6a;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggle(dish){
+  const drop = dish.querySelector(".dropdown");
+  drop.style.display = drop.style.display === "block" ? "none" : "block";
+}
+
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Garden Fresh Salad": [ 
+  "Cucumbers (Sliced)", 
+  "Ripe Tomatoes (Wedges)", 
+  "Red Onions (Rings)", 
+  "Carrots (Ribbons or Rounds)", 
+  "Radish (Sliced)", 
+  "Fresh Lemon Juice", 
+  "Green Chilies (Optional garnish)", 
+  "Pinch of Salt & Black Pepper" ],
+
+"Spinach & Cucumber Salad": [ 
+  "Baby Spinach Leaves (Tender and washed)", 
+  "English Cucumber (Diced or sliced)", 
+  "Red Onion (Thinly sliced)", 
+  "Toasted Sesame Seeds or Walnuts", 
+  "Lemon-Olive Oil Dressing", 
+  "Crumbled Feta Cheese (Optional)" ],
+
+"Avocado Green Salad": [ 
+  "Ripe Avocado (Cubed or Sliced)", 
+  "Mixed Salad Greens (Lettuce, Rocket, or Spinach)", 
+  "Cherry Tomatoes", 
+  "Cucumber", 
+  "Lime Juice (To prevent avocado browning)", 
+  "Extra Virgin Olive Oil", 
+  "Cilantro or Parsley" 
+],
+
+"Leafy Detox Salad": [ 
+  "Kale or Arugula (Rocket Leaves)", 
+  "Fresh Parsley & Mint", 
+  "Celery Stalks (Chopped)", 
+  "Green Apple (Matchsticks for crunch)", 
+  "Flax Seeds or Chia Seeds", 
+  "Apple Cider Vinegar & Honey Dressing", 
+  "A pinch of Pink Himalayan Salt" ],
+
+"Carrot Beetroot Salad": [ 
+  "Grated Carrots", 
+  "Grated Beetroot", 
+  "Fresh Ginger (Finely julienned)", 
+  "Fresh Coriander Leaves", 
+  "Lemon Juice", 
+  "Roasted Cumin Powder (Bhuna Jeera)", 
+  "Black Salt (Kala Namak)", 
+  "Optional: Toasted Peanuts for extra crunch" ],
+
+"Tomato Onion Salad": [ 
+  "Red Onions (Thinly sliced rings)", 
+  "Firm Tomatoes (Slices or Wedges)", 
+  "Green Chilies (Slit or finely chopped)", 
+  "Fresh Cilantro (Coriander)", 
+  "Kashmiri Red Chili Powder", 
+  "Lemon Juice", 
+  "Chaad Masala", 
+  "Pinch of Salt" ],
+
+"Sprouts Vegetable Salad": [ 
+  "Moong Sprouts (Steamed or raw)", 
+  "Finely Chopped Onions & Tomatoes", 
+  "Cucumber (Diced)", 
+  "Green Chilies & Ginger", 
+  "Fresh Pomegranate Arils", 
+  "Lemon Juice", 
+  "Black Salt & Chaat Masala", 
+  "Fresh Mint Leaves" ],
+
+"Cabbage & Capsicum Salad": [ 
+  "Shredded Cabbage (Fine ribbons)", 
+  "Green Capsicum (Thinly sliced juliennes)", 
+  "Carrot (Shredded)", 
+  "Mustard Seeds & Curry Leaves (For tempering in oil)", 
+  "A pinch of Turmeric (Optional)", 
+  "Lemon Juice", 
+  "Salt & Crushed Black Pepper" ],  
+
+"Seasonal Fruit Bowl": [ 
+  "Watermelon (Cubed)", 
+  "Muskmelon (Kharbuja)", 
+  "Papaya (Ripe but firm)", 
+  "Grapes (Green and Black)", 
+  "Fresh Mint Leaves (for garnish)", 
+  "Note: This selection varies by month to ensure the sweetest, naturally ripened produce." ],
+
+"Apple Pomegranate Salad": [ 
+  "Crisp Apples (Fuji or Gala - cubed)", 
+  "Fresh Pomegranate Arils", 
+  "Walnuts (Toasted and chopped)", 
+  "Fresh Lemon Juice (to prevent apple browning)", 
+  "A pinch of Cinnamon Powder", 
+  "Honey or Maple Syrup (optional drizzle)" ],
+
+"Tropical Fruit Mix": [ 
+  "Mango (Alphonso or Kesar - when in season)", 
+  "Pineapple (Diced)", 
+  "Kiwi (Sliced)", 
+  "Banana (Rounds)", 
+  "Desiccated Coconut (for topping)", 
+  "A splash of Orange or Passionfruit juice" ],
+
+"Yogurt Fruit Salad": [ 
+  "Mixed Berries (Strawberries, Blueberries)", 
+  "Banana & Mango cubes", 
+  "Thick Greek Yogurt or Hung Curd", 
+  "Honey or Agave Nectar", 
+  "Vanilla Extract", 
+  "Granola or Muesli (for a crunchy topping)", "Chia Seeds" ],
+
+"Sprouts Bowl": [ 
+  "Mixed Sprouts (Moong, Moth, and Chickpeas - steamed)", 
+  "Finely Chopped Onions & Tomatoes", 
+  "Grated Carrots", 
+  "Green Chilies & Fresh Ginger", 
+  "Roasted Cumin Powder (Bhuna Jeera)", 
+  "Black Salt & Lemon Juice", 
+  "Fresh Coriander", 
+  "Note: Steaming the sprouts makes the protein more bioavailable and easier to digest." ],
+
+"Chickpea Salad": [ 
+  "Boiled Kabuli Chana (Chickpeas)", 
+  "Cucumber (Diced)", 
+  "Bell Peppers (Red, Yellow, and Green)", 
+  "Cherry Tomatoes", 
+  "Extra Virgin Olive Oil", 
+  "Dried Oregano & Chili Flakes", 
+  "Lemon Juice", 
+  "Feta Cheese or Tofu (Optional for extra protein)" ],
+
+"Paneer Protein Bowl": [ 
+  "Fresh Paneer Cubes (Raw or lightly pan-seared)", 
+  "Steamed Broccoli Florets", 
+  "Baby Spinach Leaves", 
+  "Sliced Almonds or Pumpkin Seeds", 
+  "Black Pepper & Sea Salt", 
+  "Honey-Mustard Dressing", 
+  "Lemon Zest" ],
+
+"Lentil & Bean Salad": [ 
+  "Brown Lentils (Sabut Masoor - boiled but firm)", 
+  "Red Kidney Beans (Rajma - boiled)", 
+  "Spring Onions", 
+  "Celery (Finely chopped)", 
+  "Garlic-Infused Olive Oil", 
+  "Balsamic Vinegar", 
+  "Fresh Parsley" ],  
+
+"Cucumber Lemon Salad": [ 
+  "English Cucumber (Sliced or Spiralized)", 
+  "Fresh Lemon Juice & Zest", 
+  "Fresh Dill or Mint Leaves", 
+  "Sea Salt & Cracked Black Pepper", 
+  "Thinly Sliced Radishes (for crunch)", 
+  "Extra Virgin Olive Oil (Drizzle)", 
+  "Note: This is an ultra-hydrating salad, perfect for hot weather." ],
+
+"Low-Carb Veg Bowl": [ 
+  "Cauliflower Rice (Grated and lightly sautéed)", 
+  "Sautéed Mushrooms", 
+  "Sautéed Spinach", 
+  "Zucchini Noodles (Zoodles)", 
+  "Grilled Tofu or Paneer Cubes", 
+  "Garlic-Infused Oil", 
+  "Toasted Sunflower Seeds" ],
+
+"Fiber Detox Salad": [ 
+  "Shredded Purple Cabbage", 
+  "Grated Carrots", 
+  "Celery Stalks (Chopped)", 
+  "Sliced Flax Seeds", 
+  "Green Apple (Matchsticks)", 
+  "Lemon-Ginger Vinaigrette", 
+  "Fresh Parsley" ],
+
+"Boiled Veg Platter": [ 
+  "Boiled Potato Cubes (Skin on)", 
+  "Sweet Potato (Shakarkand)", 
+  "Green Peas & Carrots", 
+  "Green Beans", 
+  "Pinch of Salt & Roasted Cumin Powder", 
+  "Fresh Lemon Wedge", "Note: This is a classic 'sattvic' style platter that is very gentle on the stomach." ],
+  
+"Quinoa Vegetable Bowl": [ 
+  "Cooked Quinoa (Fluffed with a fork)", 
+  "Zucchini (Diced and lightly sautéed)", 
+  "Bell Peppers (Red and Yellow)", 
+  "Steamed Green Peas", 
+  "Fresh Parsley & Mint", 
+  "Extra Virgin Olive Oil", 
+  "Lemon Juice & Zest", 
+  "Crushed Black Pepper" ],
+
+"Millet Salad": [ 
+  "Pearl Millet (Bajra) or Sorghum (Jowar) - Soaked and boiled", 
+  "Finely Chopped Cucumber & Onions", 
+  "Fresh Pomegranate Arils", 
+  "Roasted Peanuts (Crushed)", 
+  "Green Chilies (Minced)", 
+  "Fresh Coriander", 
+  "Black Salt (Kala Namak) & Amchur", 
+  "Note: Millets provide a hearty, nutty texture and are gluten-free." ],
+
+"Fruit & Nut Mix": [ 
+  "Sliced Apples & Berries", 
+  "Whole Roasted Almonds", 
+  "Walnut Halves", 
+  "Pumpkin Seeds & Sunflower Seeds", 
+  "Dried Cranberries or Raisins", 
+  "Chia Seeds", 
+  "A drizzle of Honey (Optional)" ],
+
+"Steamed Veg Plate": [ 
+  "Broccoli Florets", 
+  "Carrot Batons", 
+  "Green Beans", 
+  "Baby Corn", 
+  "Cauliflower Florets", 
+  "Pinch of Salt & Black Pepper", 
+  "Small dollop of Butter or Olive Oil (for finishing)", 
+  "Note: Vegetables are steamed just until 'fork-tender' to retain color and vitamins." ]  
+  };
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + "recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+</script>
+  
+
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:#ff9800;
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#ff9800;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff8f0;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffcc80;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffd180;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#ff9800;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/veg_maincourse.html/">🥦 Veg</a>
+  <a href="/nonveg_maincourse.html/">🍗 Non-Veg</a>
+  <a href="/vegan_maincourse.html/">🌱 Vegan</a>
+  <a href="/jain_maincourse.html/">🕉️Jain</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🍗 Non-Veg Ideas</h1>
+  <p>Hearty meals for lunch & dinner</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍗 Chicken Specialities
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Butter Chicken')">
+            Butter Chicken (Murgh Makhani) <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Chicken Tikka Masala')">
+            Chicken Tikka Masala<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Kadhai Chicken')">
+            Kadhai Chicken (Bell Peppers & Ginger) <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Chicken Bhuna')">
+            Chicken Bhuna (Thick Roasted Gravy) <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Chicken Saagwala')">
+            Chicken Saagwala (Spinach & Spices) <span></span>
+          </li>
+          
+
+        </ul>
+      </div>
+    </div>
+
+    
+    
+        <div class="dish" onclick="toggleDropdown(this)">
+          🥩 Mutton & Lamb
+          <div class="dropdown">
+            <ul>
+              <li class="recipe-item" onclick="openModal(event,'Mutton Rogan Josh')">
+                Mutton Rogan Josh (Kashmiri Style)<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Mutton Rara')">
+                Mutton Rara (Keema & Chunks Mix)<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Bhuna Gosht')">
+                Bhuna Gosht (Slow-cooked Lamb)<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Mutton Keema Matar')">
+                Mutton Keema Matar (Minced Meat with Peas)<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Lamb Shank Nihari')">
+                Lamb Shank Nihari (Slow-stewed Gravy)<span></span>
+              </li>
+              
+    
+            </ul>
+          </div>
+        </div>
+    
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🐟 Seafood Curries
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Goan Fish Curry')">
+            Goan Fish Curry (Coconut & Tamarind)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Prawns Masala')">
+            Prawns Masala (Spicy Coastal Gravy)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Fish Amritsari')">
+            Fish Amritsari (Fried & Gravy option)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Malabar Prawn Curry')">
+            Malabar Prawn Curry<span></span>
+          </li>
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥚 Egg Dishes
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Egg Curry')">
+            Egg Curry (Boiled & Spiced)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Egg Bhurji')">
+            Egg Bhurji (Indian Style Scrambled)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Masala Omelette')">
+            Masala Omelette<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Egg Roast')">
+            Egg Roast (South Indian Style)<span></span>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍚 Non-Veg Rice & Biryani
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Hyderabadi Chicken Biryani')">
+            Hyderabadi Chicken Biryani</li>
+          <li class="recipe-item" onclick="openModal(event,'Lucknowi Mutton Pulao')">
+            Lucknowi Mutton Pulao<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Egg Dum Biryani')">
+            Egg Dum Biryani<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Prawns Pulao')">
+            Prawns Pulao<span></span>
+          </li>          
+
+        </ul>
+      </div>
+    </div>
+  
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍢 Starters (Tandoor & Fry)
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Tandoori Chicken')">
+            Tandoori Chicken (Full/Half)</li>
+          <li class="recipe-item" onclick="openModal(event,'Chicken Seekh Kebab')">
+            Chicken Seekh Kebab<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Fish Tikka')">
+            Fish Finger / Fish Tikka<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Mutton Shami Kebab')">
+            Mutton Shami Kebab<span></span>
+          </li>          
+
+        </ul>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggleDropdown(card){
+    const drop = card.querySelector(".dropdown");
+    drop.style.display = drop.style.display === "block" ? "none" : "block";
+  }
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Butter Chicken": [ "Chicken (Boneless, tandoori or roasted)", 
+"Tomato Puree", 
+"Butter (Generous amount)", 
+"Fresh Cream", 
+"Ginger-Garlic Paste", 
+"Kashmiri Red Chili Powder", 
+"Kasoori Methi (Dried Fenugreek)", 
+"Garam Masala", 
+"Honey or Sugar (A touch for balance)", 
+"Cashew Paste (for thickness)", 
+"Salt" ],
+
+"Chicken Tikka Masala": [ "Marinated & Grilled Chicken Tikka", 
+"Onion (Finely Chopped)", 
+"Tomato Puree", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Heavy Cream", 
+"Turmeric, Chili & Coriander Powder", 
+"Cumin Powder", 
+"Garam Masala", 
+"Fresh Cilantro", 
+"Oil/Butter", 
+"Salt" ],
+
+"Kadhai Chicken": [ "Chicken (Bone-in or Boneless)", 
+"Bell Peppers (Capsicum - Cubed)", 
+"Onions (Cubes & Finely Chopped)", 
+"Tomatoes (Chopped)", 
+"Ginger Juliennes (Freshly cut)", 
+"Whole Coriander Seeds (Crushed)", 
+"Dry Red Chilies", 
+"Kadhai Masala (Peppercorns, Fennel, Cloves)", 
+"Oil", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Chicken Bhuna": [ "Chicken", 
+"Onions (Sliced - lots of them for the 'Bhuna' texture)", 
+"Yogurt (Whisked)", 
+"Tomato (Optional)", 
+"Ginger-Garlic Paste", 
+"Whole Spices (Cardamom, Cinnamon, Bay Leaf)", 
+"Red Chili Powder & Turmeric", 
+"Roasted Cumin Powder", 
+"Ghee or Oil", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Chicken Saagwala": [ "Chicken pieces", 
+"Spinach (Blanched & Pureed)", 
+"Onion", 
+"Tomato", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Fresh Cream (Optional, for richness)", 
+"Garam Masala", 
+"Kasoori Methi", 
+"Cumin Seeds", 
+"Oil/Ghee", 
+"Salt" ],
+
+"Mutton Rogan Josh": [ "Mutton (Preferably shoulder pieces)", 
+"Mustard Oil (Traditional base)", 
+"Heeng (Asafoetida)", 
+"Yogurt (Whisked)", 
+"Ratan Jot (Alkanet root for natural red color) or Kashmiri Chili", 
+"Fennel Powder (Saunf)", 
+"Dry Ginger Powder (Saunth)", 
+"Whole Spices (Black Cardamom, Cloves, Cinnamon)", 
+"Mawal (Dried Cockscomb flower - optional)", 
+"Salt" ],
+
+"Mutton Rara": [ "Mutton Chunks", 
+"Mutton Keema (Minced Meat)", 
+"Onions (Finely Chopped)", 
+"Tomato Puree", 
+"Ginger-Garlic Paste", 
+"Yogurt", 
+"Whole Spices (Bay Leaf, Peppercorns)", 
+"Garam Masala", 
+"Red Chili & Coriander Powder", 
+"Fresh Cilantro", 
+"Ghee", 
+"Salt" ],
+
+"Bhuna Gosht": [ "Lamb/Mutton pieces", 
+"Sliced Onions (Large quantity)", 
+"Ginger-Garlic Paste", 
+"Whole Spices (Cardamom, Mace, Cloves)", 
+"Yogurt", 
+"Turmeric & Red Chili Powder", 
+"Roasted Cumin Powder", 
+"Fresh Coriander & Green Chilies", 
+"Ghee", 
+"Salt" ],
+
+"Mutton Keema Matar": [ "Mutton Keema (Fine Mince)", 
+"Green Peas (Matar)", 
+"Onions (Finely Chopped)", 
+"Tomatoes (Chopped)", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Garam Masala", 
+"Turmeric & Red Chili Powder", 
+"Kasuri Methi", 
+"Fresh Mint & Cilantro", 
+"Oil or Ghee", 
+"Salt" ],
+
+"Lamb Shank Nihari": [ "Lamb Shanks (Nalli)", 
+"Nihari Masala (Fennel, Ginger, Cardamom, Nutmeg, Mace)", 
+"Wheat Flour (Atta - for thickening)", 
+"Ghee", 
+"Sliced Onions (Fried till golden)", 
+"Ginger Juliennes (for garnish)", 
+"Fresh Cilantro & Lemon Wedges", 
+"Kashmiri Red Chili Powder", 
+"Salt" ],
+
+"Goan Fish Curry": [ "Fish Fillets (Kingfish or Pomfret)", 
+"Fresh Grated Coconut (or Coconut Milk)", 
+"Tamarind Pulp (Key for tanginess)", 
+"Dried Red Chilies (Kashmiri or Bedgi)", 
+"Coriander Seeds", 
+"Cumin Seeds", 
+"Garlic Cloves", 
+"Turmeric Powder", 
+"Green Chilies (Slit)", 
+"Kokum (Optional, for extra depth)", 
+"Coconut Oil", 
+"Salt" ],
+
+"Malabar Prawn Curry": [ "Prawns (Cleaned & Deveined)", 
+"Coconut Milk (Thick & Thin)", 
+"Small Onions (Shallots - Preferred)", 
+"Tomatoes", 
+"Ginger & Garlic (Thinly Sliced)", 
+"Curry Leaves (Fresh)", 
+"Mustard Seeds", 
+"Fenugreek Seeds (Methi)", 
+"Turmeric & Red Chili Powder", 
+"Coconut Oil", 
+"Salt" ],
+
+"Prawns Masala": [ "Prawns", 
+"Onions (Finely Chopped)", 
+"Tomatoes (Finely Chopped)", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Garam Masala", 
+"Coriander-Cumin Powder", 
+"Red Chili Powder", 
+"Lemon Juice", 
+"Fresh Cilantro", 
+"Oil", 
+"Salt" ],
+
+"Fish Amritsari": [ "Fish (Sole or Singhara)", 
+"Gram Flour (Besan - for marination)", 
+"Ajwain (Carom Seeds - Essential)", 
+"Ginger-Garlic Paste", 
+"Lemon Juice", 
+"Yogurt (for gravy version)", 
+"Onion & Tomato Paste (for gravy version)", 
+"Kashmiri Red Chili Powder", 
+"Chaubala Masala", 
+"Oil (for deep frying)", 
+"Salt" ],
+
+"Egg Curry": [ "Hard-Boiled Eggs (Pricked or lightly slit)", 
+"Onions (Finely Chopped or Paste)", 
+"Tomatoes (Pureed)", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Turmeric, Red Chili & Coriander Powder", 
+"Garam Masala", 
+"Whole Spices (Cinnamon, Cardamom, Bay Leaf)", 
+"Fresh Cilantro", 
+"Oil", 
+"Salt" ],
+
+"Egg Bhurji": [ "Eggs (Whisked)", 
+"Onions (Finely Chopped)", 
+"Tomatoes (Finely Chopped)", 
+"Green Chilies (Minced)", 
+"Ginger (Grated)", 
+"Turmeric & Red Chili Powder", 
+"Pav Bhaji Masala (Optional - for street-style flavor)", 
+"Butter or Oil", 
+"Fresh Cilantro (Lots of it)", 
+"Salt" ],
+
+"Masala Omelette": [ "Eggs", 
+"Onion (Finely Chopped)", 
+"Tomato (Finely Chopped)",
+"Green Chilies", 
+"Fresh Cilantro", 
+"Turmeric Powder (A pinch)", 
+"Black Pepper Powder", 
+"Milk (A splash for fluffiness)", 
+"Butter or Oil", 
+"Salt" ],
+
+"Egg Roast": [ "Hard-Boiled Eggs", 
+"Onions (Sliced - caramelized until dark brown)", 
+"Ginger-Garlic Paste", 
+"Tomato (Sliced)", 
+"Curry Leaves (Fresh)", 
+"Black Pepper Powder (Key for heat)", 
+"Fennel Seeds (Saunf)", 
+"Turmeric & Red Chili Powder", 
+"Coconut Oil", 
+"Salt" ],
+
+"Hyderabadi Chicken Biryani": [ "Basmati Rice (Extra Long Grain)", 
+"Raw Chicken (Marinated in spices & yogurt)", 
+"Fried Onions (Birista - Essential)", 
+"Ginger-Garlic Paste", 
+"Green Chilies & Fresh Mint", 
+"Fresh Cilantro", 
+"Shahi Jeera (Caraway Seeds)", 
+"Whole Spices (Mace, Star Anise, Cardamom)", 
+"Saffron soaked in Milk", 
+"Ghee", 
+"Dough (for sealing the pot/Dum)", 
+"Salt" ],
+
+"Lucknowi Mutton Pulao": [ "Mutton (Bone-in)", 
+"Basmati Rice", 
+"Mutton Stock (Yakhni - the cooking liquid)", 
+"Yogurt", 
+"Ginger & Garlic Juice (Strained)", 
+"Potli Masala (Whole spices tied in muslin cloth)", 
+"Kewra Water or Rose Water (for fragrance)", 
+"Mace & Nutmeg Powder", 
+"Ghee", 
+"Fennel Seeds & Dry Ginger", 
+"Salt" ],
+
+"Egg Dum Biryani": [ "Hard-Boiled Eggs (Marinated and lightly fried)", 
+"Basmati Rice (70% cooked)", 
+"Fried Onions (Birista)", 
+"Yogurt-based Gravy", 
+"Ginger-Garlic Paste", 
+"Biryani Masala",
+"Turmeric & Kashmiri Red Chili Powder", 
+"Fresh Mint & Coriander", 
+"Saffron or Yellow Food Color", 
+"Ghee", 
+"Salt" ],
+
+"Prawns Pulao": [ "Prawns (Deveined)", 
+"Basmati Rice", 
+"Coconut Milk (Optional, for coastal style)", 
+"Onions (Sliced)", 
+"Ginger-Garlic Paste", 
+"Green Chilies", 
+"Whole Spices (Cloves, Cinnamon, Bay Leaf)", 
+"Turmeric Powder", 
+"Fresh Dill or Cilantro", 
+"Lemon Juice",
+"Oil or Ghee", 
+"Salt" ],
+
+"Tandoori Chicken": [ "Chicken (Whole or Half with deep incisions)", 
+"First Marination: Lemon Juice", 
+"Ginger-Garlic Paste", 
+"Salt", 
+"Second Marination: Thick Yogurt (Hung Curd)", 
+"Kashmiri Red Chili Powder (for the bright red color)", 
+"Tandoori Masala", 
+"Kasoori Methi", 
+"Mustard Oil (Key for the smoky pungency)", 
+"Garam Masala", 
+"Butter (for basting)", 
+"Chaat Masala (for garnish)" ],
+
+"Chicken Seekh Kebab": [ "Chicken Keema (Fine Minced Meat)", 
+"Onion (Finely Chopped & Squeezed dry)", 
+"Ginger-Garlic Paste", 
+"Green Chilies (Minced)", 
+"Fresh Cilantro & Mint", 
+"Roasted Gram Flour (Besan - for binding)", 
+"Egg (Optional, for binding)", 
+"Cumin & Coriander Powder", 
+"Garam Masala", 
+"Butter or Ghee (for basting)", 
+"Salt" ],
+
+"Fish Tikka": [ "Fish Fillets (Firm fish like Basa or Surmai)", 
+"Ginger-Garlic Paste", 
+"Yogurt (for Tikka) or Breadcrumbs (for Fish Fingers)", 
+"Lemon Juice", "Ajwain (Carom Seeds - Essential for fish)", 
+"Turmeric & Red Chili Powder", 
+"Gram Flour (Besan)", 
+"Egg (for Fish Finger coating)", 
+"Oil (for frying or grilling)", 
+"Salt" ],
+
+"Mutton Shami Kebab": [ "Mutton (Boneless Chunks)", 
+"Chana Dal (Split Bengal Gram)", 
+"Whole Spices (Cinnamon, Peppercorns, Cloves, Black Cardamom)", 
+"Dry Red Chilies", 
+"Ginger & Garlic (Roughly Chopped)", 
+"Onions (Finely Chopped - added after grinding)", 
+"Green Chilies & Fresh Mint", 
+"Egg (to dip or mix for binding)", 
+"Ghee (for shallow frying)", 
+"Salt" ]
+  };
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + "recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+  </script>
+  
+
+</body>
+</html>

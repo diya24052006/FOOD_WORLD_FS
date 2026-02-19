@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff3e0, #ffe082);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #e65100;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ff9800;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e65100;
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      color: #ff6f00;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    a{
+  color: white;   /* link color */
+  text-decoration: none;
+}
+   
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ffcc80;
+      color: #444;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    
+    <div class="type"><h1>🥗Food World</h1></div> 
+    <p>No more confusion. Just delicious decisions</p>
+    <a href="#menu" class="btn">Explore Menu</a>   
+    <pre><a href="/GAME.html/" class="btn">    🎮Game     </a></pre>  
+    
+  </header>
+
+  <section class="container" id="menu">
+
+    <a href="/main_course_option.html/" class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2082/2082045.png" alt="Beverages">
+        <h2>Main Course</h2>
+        <p>Hearty dishes, happy moods.</p>
+      </a>
+
+      <a href="/streetfood.html/" class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/16407/16407431.png" alt="Street Food">
+      <h2>Street Food</h2>
+      <p>Every street has a story of taste.</p>
+    </a>
+
+    <a href="/Fastfood.html/" class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Fast Food">
+      <h2>Fast Food</h2>
+      <p>Fast, fresh, and full of flavor.</p>
+    </a>
+
+    <a href="/SweetDessert.html/" class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/8616/8616808.png" alt="Dessert">
+      <h2>Sweet Desserts</h2>
+      <p>Cakes, ice creams and sweet treats you’ll love.</p>
+    </a>
+
+    <a href="/Drinks&Bevrages.html/" class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/590/590836.png" alt="Beverages">
+      <h2>Drinks & Beverages</h2>
+      <p>Relax with coffee, tea and hot chocolate.</p>
+    </a>
+
+    <a href="/healthydiet&salad.html/" class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2515/2515183.png" alt="Healthy & diet">
+        <h2>Healthy & Diet</h2>
+        <p>Fuel your day the healthy way.</p>
+    </a>
+
+ 
+  </section>
+
+  <footer>
+    © 2026 Food World | Made with ❤️
+  </footer>
+
+</body>
+</html>

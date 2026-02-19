@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#ff8a65,#ff7043);
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#ff9800;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff8f0;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffcc80;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffd180;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#ff9800;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🍰 Sweet Desserts</h1>
+  <p>End your meal with happiness & sweetness</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍨 Ice Creams & Kulfi
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Vanilla Ice Cream')">
+            Vanilla Ice Cream <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Chocolate Ice Cream')">
+            Chocolate Ice Cream<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Butterscotch')">
+            Butterscotch<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Mango Kulfi')">
+            Mango Kulfi <span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Malai Kulfi')">
+            Malai Kulfi<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Kesar Pista Kulfi')">
+            Kesar Pista Kulfi<span></span>
+          </li>
+          
+
+        </ul>
+      </div>
+    </div>
+
+    
+    
+        <div class="dish" onclick="toggleDropdown(this)">
+          🍮 Traditional Indian Sweets
+          <div class="dropdown">
+            <ul>
+              <li class="recipe-item" onclick="openModal(event,'Gulab Jamun')">
+                Gulab Jamun<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Rasgulla')">
+                Rasgulla<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Rasmalai')">
+                Rasmalai<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Jalebi')">
+                Jalebi<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Kaju Katli')">
+                Kaju Katli<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Besan Ladoo')">
+                Besan Ladoo<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Besan Sheera')">
+                Besan Sheera<span></span>
+              </li>
+              
+
+            </ul>
+          </div>
+        </div>
+    
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍰 Cakes & Pastries
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Chocolate Cake')">
+            Chocolate Cake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Black Forest Cake')">
+            Black Forest Cake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Red Velvet Cake')">
+            Red Velvet Cake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Cheesecake')">
+            Cheesecake<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Brownie')">
+            Brownie<span></span>
+          </li>
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥞 Milk-Based Desserts
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Kheer')">
+            Kheer<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Sheer Khurma')">
+            Sheer Khurma<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Rabri')">
+            Rabri<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Basundi')">
+            Basundi<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Phirni')">
+            Phirni<span></span>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍧 Cold & Summer Desserts
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Falooda')">
+            Falooda</li>
+          <li class="recipe-item" onclick="openModal(event,'Ice Gola')">
+            Ice Gola<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Fruit Custard')">
+            Fruit Custard<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Jelly Dessert')">
+            Jelly Dessert<span></span>
+          </li>          
+
+        </ul>
+      </div>
+    </div>
+  
+    <div class="dish" onclick="toggleDropdown(this)">
+      🌱 Vegan / Jain Sweets
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Coconut Ladoo')">
+            Coconut Ladoo</li>
+          <li class="recipe-item" onclick="openModal(event,'Dry Fruit Barfi')">
+            Dry Fruit Barfi<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Dates Halwa')">
+            Dates Halwa<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Fruit Salad')">
+            Fruit Salad<span></span>
+          </li>          
+
+        </ul>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggleDropdown(card){
+    const drop = card.querySelector(".dropdown");
+    drop.style.display = drop.style.display === "block" ? "none" : "block";
+  }
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Vanilla Ice Cream": [ "Heavy Cream (Chilled)", 
+"Condensed Milk or Sugar", 
+"Full-Cream Milk", 
+"Pure Vanilla Extract or Vanilla Bean Pod", 
+"Pinch of Salt (to enhance sweetness)" ],
+
+"Chocolate Ice Cream": [ "Heavy Cream", 
+"Unsweetened Cocoa Powder (High quality)", 
+"Dark Chocolate Chips or Melted Chocolate", 
+"Condensed Milk", 
+"Vanilla Extract" ],
+
+"Butterscotch": [ "Heavy Cream", 
+"Brown Sugar (for the base)", 
+"Butterscotch Crunch (Praline made of Sugar and Cashews)", 
+"Butter", 
+"Butterscotch Essence", 
+"Condensed Milk" ],
+
+"Malai Kulfi": [ "Full-Fat Milk (Reduced to 1/3 volume)", 
+"Sugar", 
+"Cardamom Powder (Elaichi)", 
+"Malai (Fresh Cream)", 
+"Saffron Strands (Optional)", 
+"Chopped Almonds & Pistachios" ],
+
+"Kesar Pista Kulfi": [ "Full-Fat Milk", "Saffron (Kesar) - Generous amount soaked in warm milk", 
+"Pistachios (Finely chopped or powdered)", 
+"Sugar", 
+"Cardamom Powder", 
+"Khoya/Mawa (to speed up thickening)" ],
+
+"Mango Kulfi": [ "Fresh Mango Pulp (Alphonso or Kesar preferred)", 
+"Reduced Milk (Rabri base)", 
+"Sugar (Adjust based on mango sweetness)", 
+"Fresh Cream", 
+"A pinch of Cardamom" ],
+
+"Besan Ladoo" : [ "Gram Flour (Besan - Coarse)", 
+"Ghee (Pure Desi Ghee)", 
+"Powdered Sugar (Bura or Tagar)", 
+"Cardamom Powder", 
+"Chopped Almonds & Melons Seeds" ],
+
+"Kaju Katli": [ "Cashew Nuts (Fine Powder)", 
+"Sugar", 
+"Water (for syrup)", 
+"Ghee (for greasing)", 
+"Silver Leaf (Chandi ka Vark - Optional)" ],
+"Jalebi": [ "All-Purpose Flour (Maida)", 
+"Gram Flour (Besan)", 
+"Yogurt (for fermentation)", 
+"Sugar Syrup (flavored with Saffron)", 
+"Ghee (for deep frying)", 
+"Baking Soda" ],
+
+"Gulab Jamun": [ "Khoya (Mawa - Milk Solids)", 
+"Paneer (Cottage Cheese)", 
+"All-Purpose Flour (Maida)", 
+"Sugar Syrup (Cardamom & Rose water)", 
+"Ghee (for frying)" ],
+
+"Rasmalai": [ "Chena (Soft Cottage Cheese balls)", 
+"Rabri (Thickened sweetened milk)", 
+"Saffron (Kesar)", 
+"Pistachios & Almonds", 
+"Sugar" ],
+
+"Rasgulla": [ "Fresh Chena (Cottage Cheese)", 
+"Sugar Syrup (Light and watery)", 
+"Cardamom", 
+"Rose Water" ],
+
+"Chocolate Cake": [ "All-Purpose Flour", 
+"Unsweetened Cocoa Powder", 
+"Sugar", 
+"Baking Powder & Baking Soda", 
+"Eggs", 
+"Buttermilk (for moisture)", 
+"Vegetable Oil or Melted Butter", 
+"Hot Water or Coffee (to bloom the cocoa)", 
+"Vanilla Extract", 
+"Chocolate Ganache or Frosting" ],
+
+"Black Forest Cake": [ "Chocolate Sponge Cake layers", 
+"Canned or Fresh Sour Cherries", 
+"Heavy Whipping Cream (for frosting)", 
+"Kirsch (Cherry Liqueur) or Cherry Syrup (for soaking)", 
+"Dark Chocolate Shavings (for garnish)", 
+"Sugar & Vanilla" ],
+
+"Red Velvet Cake": [ "All-Purpose Flour", 
+"Cocoa Powder (just a small amount)", 
+"Buttermilk (gives it the classic tang)", 
+"Vinegar & Baking Soda (reacts for fluffiness)", 
+"Red Food Coloring", 
+"Butter & Sugar", 
+"Cream Cheese Frosting (Cream cheese, Butter, Icing sugar)" ],
+
+"Cheesecake": [ "Cream Cheese (Full fat)", 
+"Graham Cracker or Digestive Biscuit Crumbs (for crust)", 
+"Melted Butter (for crust)", 
+"Sugar", 
+"Eggs", 
+"Sour Cream or Heavy Cream", 
+"Vanilla Extract", 
+"Lemon Zest (Optional)" ],
+
+"Brownie": [ "Dark Chocolate (Melted)", 
+"Butter (Melted)", 
+"Sugar (White & Brown mix for chewiness)", 
+"Eggs", 
+"All-Purpose Flour", 
+"Cocoa Powder", 
+"Pinch of Salt (to balance the dark chocolate)", 
+"Chocolate Chips or Walnuts (Optional)" ],
+
+"Kheer": [ "Full-Fat Milk", 
+"Basmati Rice (Broken or soaked)", 
+"Sugar", 
+"Green Cardamom Powder", 
+"Saffron Strands", 
+"Slivered Almonds & Cashews", 
+"Ghee (to roast the rice/nuts)" ],
+
+"Sheer Khurma": [ "Full-Fat Milk", 
+"Fine Vermicelli (Seviyan - Roasted)", 
+"Dates (Dry 'Chuara' or Soft - Thinly sliced)", 
+"Ghee", 
+"Sugar", 
+"Charoli (Chironji seeds)", 
+"Pistachios, Almonds & Raisins", 
+"Rose Water or Kewra Essence" ],
+
+"Rabri": [ "Full-Fat Milk (Reduced significantly)", 
+"Sugar", 
+"Cardamom Powder", 
+"Saffron", 
+"The 'Lachha' (Layers of cream scraped from the sides of the kadhai)" ],
+
+"Basundi": [ "Full-Fat Milk (Reduced to half)", 
+"Sugar", 
+"Cardamom & Nutmeg Powder (Nutmeg is key for Basundi)", 
+"Charoli Seeds", 
+"Saffron", 
+"Mixed Nuts" ],
+
+"Phirni": [ "Full-Fat Milk", 
+"Rice (Soaked and ground to a coarse paste/semolina consistency)", 
+"Sugar", 
+"Saffron", 
+"Kewra Essence", 
+"Pistachios", 
+"Serving Requirement: Traditional clay bowls (Shikoras)" ],
+
+"Falooda": [ "Rose Syrup", 
+"Falooda Sev (Cornstarch vermicelli)", 
+"Sabja Seeds (Basil seeds - soaked until gelatinous)", 
+"Chilled Full-Fat Milk", 
+"Vanilla or Kulfi Ice Cream", 
+"Chopped Nuts (Pistachios & Almonds)", 
+"Tutti Frutti or Glacé Cherries", 
+"Rose Petals (for garnish)" ],
+
+"Ice Gola": [ "Shaved Ice (Crushed to a snowball consistency)", 
+"Flavored Syrups (Kala Khatta, Rose, Khus, or Orange)", 
+"Black Salt & Chaat Masala (for the tangy kick)", 
+"Lemon Juice", 
+"Condensed Milk (Optional - for 'Malai Gola' version)" ],
+
+"Fruit Custard": [ "Milk", 
+"Custard Powder (Vanilla flavor is most common)", 
+"Sugar", 
+"Mixed Fresh Fruits (Apple, Pomegranate, Banana, Grapes)", 
+"Fresh Cream (Optional, for extra richness)", 
+"Note: Avoid citrus fruits like Pineapple or Orange as they can turn the milk bitter." ],
+
+"Jelly Dessert": [ "Jelly Crystals (Gelatin or Agar-Agar based)", 
+"Boiling Water", 
+"Cold Water", 
+"Whipped Cream (for topping)", 
+"Fresh Berries or Canned Fruit (to set inside the jelly)" ],
+
+"Coconut Ladoo": [ "Fresh Grated Coconut (or Dessicated)", 
+"Condensed Milk (for a quick version) or Khoya", 
+"Sugar (if not using condensed milk)", 
+"Cardamom Powder", 
+"Ghee", 
+"A few Cashew bits", 
+"Extra dessicated coconut for rolling" ],
+
+"Dry Fruit Barfi": [ "Dates (Pitted & Mashed - acts as the sweetener)", 
+"Dried Figs (Anjeer - Chopped)", 
+"Almonds, Cashews, & Pistachios (Roughly Chopped)", 
+"Walnuts", 
+"Poppy Seeds (Khus Khus)", 
+"Ghee", 
+"Cardamom Powder" ],
+
+"Dates Halwa": [ "Seedless Dates (Soaked in warm milk and ground to a paste)", 
+"Ghee", 
+"Cornflour slurry (for that jelly-like 'Karachi Halwa' texture)", 
+"Sugar or Jaggery (Optional, as dates are already sweet)", 
+"Cardamom Powder", 
+"Cashew nuts (Fried in ghee)" ],
+
+"Fruit Salad": [ "Assorted Seasonal Fruits (Mango, Grapes, Apple, Banana, Papaya)", 
+"Honey or Maple Syrup (for glaze)", 
+"Fresh Mint Leaves (Finely chopped)", 
+"Lemon Juice (to prevent browning and add zing)", 
+"Pomegranate Arils (for crunch)", 
+"Optional: A sprinkle of Chaat Masala for a savory-sweet kick" ],
+
+"Besan Sheera": [ "Gram Flour (Besan)", 
+"Ghee", 
+"Milk", 
+"Sugar or Jaggery", 
+"Turmeric Powder", 
+"Black Pepper Powder", 
+"Crushed Almonds", 
+"Note: This is a semi-thick drink served hot for coughs and colds." ],
+};
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + "recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+  </script>
+  
+
+</body>
+</html>
+

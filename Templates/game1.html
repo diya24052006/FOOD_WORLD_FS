@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Memory Match</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#fff3e0,#ffe082);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+h1{
+  color:#e65100;
+  margin-bottom:10px;
+}
+
+.info{
+  font-weight:bold;
+  color:#555;
+  margin-bottom:15px;
+}
+
+/* GRID */
+.game-grid{
+  display:grid;
+  grid-template-columns:repeat(4,80px);
+  gap:12px;
+  perspective:1000px;
+}
+
+/* CARD */
+.card{
+  width:80px;
+  height:80px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .6s;
+  cursor:pointer;
+}
+
+.card.flipped{
+  transform:rotateY(180deg);
+}
+
+.card.matched{
+  pointer-events:none;
+}
+
+/* FACES */
+.face{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  backface-visibility:hidden;
+}
+
+.front{
+  background:#e65100;
+  color:white;
+}
+
+.back{
+  background:white;
+  transform:rotateY(180deg);
+}
+
+/* BUTTONS */
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#e65100;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.back-btn{
+  margin-top:10px;
+  text-decoration:none;
+  color:#e65100;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Food Memory</h1>
+<div class="info" id="status">Find the matching pairs!</div>
+
+<div class="game-grid" id="grid"></div>
+
+<button onclick="restartGame()">🔄 Restart</button>
+<a href="/index.html/" class="back-btn">🏠 Back to Home</a>
+<a href="/GAME.html/" class="back-btn">🎮Back to Game</a>
+<script>
+const grid = document.getElementById("grid");
+const status = document.getElementById("status");
+
+const icons = ["🥦","🍗","🍕","🍰","🍔","🌮","🥗","🍩"];
+let cards = [];
+let flipped = [];
+let matchedPairs = 0;
+let lock = false;
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+function createBoard(){
+  grid.innerHTML="";
+  matchedPairs = 0;
+  flipped = [];
+  lock = false;
+  status.innerText="Find the matching pairs!";
+
+  cards = shuffle([...icons, ...icons]);
+
+  cards.forEach(icon=>{
+    const card = document.createElement("div");
+    card.className="card";
+
+    card.innerHTML=`
+      <div class="face front">🍽️</div>
+      <div class="face back">${icon}</div>
+    `;
+
+    card.addEventListener("click",()=>flipCard(card,icon));
+    grid.appendChild(card);
+  });
+}
+
+function flipCard(card,icon){
+  if(lock || card.classList.contains("flipped")) return;
+
+  card.classList.add("flipped");
+  flipped.push({card,icon});
+
+  if(flipped.length===2){
+    lock=true;
+    setTimeout(checkMatch,700);
+  }
+}
+
+function checkMatch(){
+  const [first,second] = flipped;
+
+  if(first.icon===second.icon){
+    first.card.classList.add("matched");
+    second.card.classList.add("matched");
+    matchedPairs++;
+
+    if(matchedPairs===icons.length){
+      status.innerText="🎉 You Won! All pairs matched!";
+    }
+  }else{
+    first.card.classList.remove("flipped");
+    second.card.classList.remove("flipped");
+  }
+
+  flipped=[];
+  lock=false;
+}
+
+function restartGame(){
+  createBoard();
+}
+
+createBoard();
+</script>
+
+</body>
+</html>

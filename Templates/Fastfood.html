@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fast Food | Food World</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#fff8f3;
+  color:#2d3436;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#ff7043,#f4511e);
+  color:white;
+  position:relative;
+}
+
+header h1{ font-size:2.4rem; }
+header p{ margin-top:10px; }
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  padding:6px 12px;
+  font-size:22px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{ color:#f4511e; margin-bottom:20px; }
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{ color:#f4511e; }
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.dish:hover{ transform:translateY(-6px); }
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  background:#fff0e8;
+  border-radius:10px;
+  padding:12px;
+}
+
+.dropdown ul{ margin-left:18px; margin-top:8px; }
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffb580;
+}
+
+
+.modal-box{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffd8c2;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🍔 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️ Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🍔 Fast Food</h1>
+  <p>Quick bites • Big flavors • Street to cheesy treats</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <!-- Example Dish -->
+    <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🍕 Pizzas</div> 
+      <div class="dropdown"> 
+        <ul> 
+          <li  onclick="openModal(event,'Margherita Pizza')">Margherita Pizza</li> 
+          <li  onclick="openModal(event,'Veg Loaded Pizza')">Veg Loaded Pizza</li> 
+          <li  onclick="openModal(event,'Paneer Tikka Pizza')">Paneer Tikka Pizza</li> 
+          <li  onclick="openModal(event,'Cheese Burst Pizza')">Cheese Burst Pizza</li> 
+          <li  onclick="openModal(event,'Thin Crust Pizza')">Thin Crust Pizza</li> </ul>
+     </div> </div> 
+     <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🍔 Burgers</div> 
+      <div class="dropdown"> 
+        <ul> 
+          <li  onclick="openModal(event,'Veg Burger')">Veg Burger</li> 
+          <li  onclick="openModal(event,'Cheese Burger')">Cheese Burger</li> 
+          <li  onclick="openModal(event,'Paneer Burger')">Paneer Burger</li> 
+          <li  onclick="openModal(event,'Double Patty Burger')">Double Patty Burger</li> 
+          <li  onclick="openModal(event,'BBQ Veg Burger')">BBQ Veg Burger</li> 
+          <li  onclick="openModal(event,'Mexican Veg Burger')">Mexican Veg Burger</li>
+           <li onclick="openModal(event,'Crispy Corn Burger')">Crispy Corn Burger</li> 
+           <li onclick="openModal(event,'Aloo Tikki Burger')">Aloo Tikki Burger</li> 
+          </ul>
+     </div> </div>
+     <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🌯 Wraps & Rolls</div> 
+      <div class="dropdown">
+         <ul> 
+          <li  onclick="openModal(event,'Veg Frankie')">Veg Frankie</li> 
+          <li  onclick="openModal(event,'Paneer Roll')">Paneer Roll</li> 
+          <li  onclick="openModal(event,'Cheese Wrap')">Cheese Wrap</li> 
+          <li  onclick="openModal(event,'Paneer Kathi Roll')">Paneer Kathi Roll</li> 
+          <li  onclick="openModal(event,'Mexican Veg Wrap')">Mexican Veg Wrap</li> 
+          <li  onclick="openModal(event,'Mushroom Roll')">Mushroom Roll</li> 
+          <li  onclick="openModal(event,'Schezwan Paneer Roll')">Schezwan Paneer Roll</li> 
+          <li  onclick="openModal(event,'Cheese Burst Frankie')">Cheese Burst Frankie</li> </ul>
+        
+    </div> </div>
+    <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🧀 Cheese Lover’s Heaven</div> 
+      <div class="dropdown"> 
+        <ul> 
+          <li onclick="openModal(event,'Cheese Corn Balls')">Cheese Corn Balls</li> 
+          <li onclick="openModal(event,'Cheese Nachos')">Cheese Nachos</li> 
+          <li onclick="openModal(event,'Cheese Sandwich')">Cheese Sandwich</li>
+          <li onclick="openModal(event,'Cheese Burst Momos')">Cheese Burst Momos</li> 
+          <li onclick="openModal(event,'Cheese Maggi')">Cheese Maggi</li>
+          <li onclick="openModal(event,'Cheese Garlic Bread')">Cheese Garlic Bread</li> 
+          <li onclick="openModal(event,'Cheese Pakoda')">Cheese Pakoda</li> 
+          <li onclick="openModal(event,'Cheese Corn Toast')">Cheese Corn Toast</li> 
+          <li onclick="openModal(event,'Cheese Stuffed Paratha')">Cheese Stuffed Paratha</li>
+         </ul> 
+    </div> </div>
+
+    <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🌮 Indian Street Bites</div> <div class="dropdown">
+      <ul> 
+      <li onclick="openModal(event,'Dabeli')">Dabeli</li> 
+      <li onclick="openModal(event,'Samosa Pav')">Samosa Pav</li> 
+      <li onclick="openModal(event,'Bread Pakora')">Bread Pakora</li> 
+      <li onclick="openModal(event,'Chole Kulche')">Chole Kulche</li> 
+      <li onclick="openModal(event,'Aloo Chaat')">Aloo Chaat</li> 
+      <li onclick="openModal(event,'Pav Bhaji')">Pav Bhaji</li> 
+      <li onclick="openModal(event,'Vada Pav')">Vada Pav</li> 
+      <li onclick="openModal(event,'Chaat')">Chaat</li> 
+      <li onclick="openModal(event,'Sandwich')">Sandwich</li> 
+    </ul> 
+    </div> </div>
+    <div class="dish" onclick="toggle(this)"> 
+      <div class="dish-title">🍟 Fries </div> 
+      <div class="dropdown"> 
+        <ul>
+        <li onclick="openModal(event,'French Fries')">French Fries<span></span></li>
+        <li onclick="openModal(event,'Peri Peri Fries')">Peri Peri Fries<span></span></li> 
+        <li onclick="openModal(event,'Waffle Fries')">Waffle Fries<span></span></li>
+        <li onclick="openModal(event,'Chilli Cheese Fries')">Chilli Cheese Fries<span></span></li> 
+        <li onclick="openModal(event,'Curly Fries')">Curly Fries<span></span></li> </ul> 
+    </div> </div>
+
+    <div class="dish" onclick="toggle(this)">
+      🍜 Noodles
+      <div class="dropdown">
+        <ul>
+          <li onclick="openModal(event,'Veg Hakka Noodles')">Veg Hakka Noodles<span></span></li> 
+          <li onclick="openModal(event,'Schezwan Noodles')">Schezwan Noodles<span></span></li> 
+          <li onclick="openModal(event,'Chilli Garlic Noodles')">Chilli Garlic Noodles<span></span></li> 
+          <li onclick="openModal(event,'Maggi')">Maggi<span></span></li>
+          
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Food World • Fast, Fun & Flavorful
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <br>
+    <a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipe Video
+    </a>
+  </div>
+</div>
+
+<script>
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("overlay");
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalList = document.getElementById("modalList");
+const recipeLink = document.getElementById("recipeLink");
+
+function toggle(dish){
+  const drop = dish.querySelector(".dropdown");
+  drop.style.display = drop.style.display === "block" ? "none" : "block";
+}
+
+function openDrawer(){
+  drawer.style.left = "0";
+  overlay.style.display = "block";
+}
+
+function closeDrawer(){
+  drawer.style.left = "-260px";
+  overlay.style.display = "none";
+}
+
+const recipes = {
+"Veg Hakka Noodles": ["Boiled Noodles",
+"Soy Sauce",
+"Vinegar",
+"Cabbage",
+"Carrots"],
+
+"Margherita Pizza": [ "Pizza Dough", 
+"San Marzano Tomato Sauce", 
+"Fresh Mozzarella Cheese", 
+"Fresh Basil Leaves", 
+"Extra Virgin Olive Oil", 
+"Sea Salt" ],
+
+"Veg Loaded Pizza": [ "Pizza Dough", 
+"Pizza Sauce", 
+"Mozzarella Cheese", 
+"Bell Peppers", "Onions", 
+"Sweet Corn", 
+"Olives", 
+"Mushrooms", 
+"Oregano" ],
+
+"Paneer Tikka Pizza": [ "Pizza Dough", 
+"Makhani or Tikka Sauce", 
+"Marinated Paneer Cubes", 
+"Diced Onions", 
+"Capsicum", 
+"Mozzarella Cheese", 
+"Chaat Masala" ],
+
+"Cheese Burst Pizza": [ "Pizza Dough", 
+"Liquid Cheese Filling", 
+"Pizza Sauce", 
+"Extra Mozzarella Cheese", 
+"Cheddar Cheese", 
+"Italian Seasoning" ],
+
+"Thin Crust Pizza": [ "Low-Moisture Pizza Dough", 
+"Herbed Tomato Sauce", 
+"Minimal Mozzarella", 
+"Sliced Toppings", 
+"Cornmeal (for base crunch)" ],
+
+"Veg Frankie": [ "Maida Paratha", 
+"Spiced Masala Potato Roll", 
+"Frankie Masala", 
+"Vinegar-soaked Chillies", 
+"Finely Chopped Onions" ],
+
+"Paneer Roll": [ "Soft Tortilla or Paratha", 
+"Sautéed Paneer Strips", 
+"Green Chutney", 
+"Sliced Onions", 
+"Lemon Juice" ],
+
+"Cheese Wrap": [ "Flour Wrap", 
+"Grated Cheese", 
+"Cheese Spread", 
+"Capsicum", 
+"Corn", 
+"Chilli Flakes" ],
+
+"Paneer Kathi Roll": [ "Lachha Paratha", 
+"Tandoori Paneer", 
+"Eggless Coating (optional)", 
+"Chatpata Masala", 
+"Pickled Onions" ],
+
+"Mexican Veg Wrap": [ "Tortilla", 
+"Refried Beans", 
+"Mexican Rice", 
+"Salsa", 
+"Sour Cream", 
+"Lettuce" ],
+
+"Mushroom Roll": [ "Paratha", 
+"Garlic Butter Mushrooms", 
+"Onions", 
+"Black Pepper", 
+"Mayonnaise" ],
+
+"Schezwan Paneer Roll": [ "Wheat Wrap",
+"Paneer in Schezwan Sauce", 
+"Spring Onions", 
+"Shredded Cabbage", "Vinegar" ],
+
+"Cheese Burst Frankie": [ "Paratha", 
+"Potato Patty",
+"Liquid Cheese Sauce",
+"Extra Cheese Shavings", 
+"Frankie Spice Mix" ],
+"Maggi": ["Instant Noodles",
+"Tastemaker","Water","Butter"],
+
+"Veg Frankie": [ "Maida Paratha", 
+"Spiced Masala Potato Roll", 
+"Frankie Masala", 
+"Vinegar-soaked Chillies", 
+"Finely Chopped Onions" ],
+
+"Paneer Roll": [ "Soft Tortilla or Paratha", 
+"Sautéed Paneer Strips", 
+"Green Chutney", 
+"Sliced Onions", 
+"Lemon Juice" ],
+
+"Cheese Wrap": [ "Flour Wrap", 
+"Grated Cheese", 
+"Cheese Spread", 
+"Capsicum", 
+"Corn", 
+"Chilli Flakes" ],
+
+"Paneer Kathi Roll": [ "Lachha Paratha", 
+"Tandoori Paneer", 
+"Eggless Coating (optional)", 
+"Chatpata Masala", 
+"Pickled Onions" ],
+
+"Mexican Veg Wrap": [ "Tortilla", 
+"Refried Beans", 
+"Mexican Rice", 
+"Salsa", 
+"Sour Cream", 
+"Lettuce" ],
+
+"Mushroom Roll": [ "Paratha", 
+"Garlic Butter Mushrooms", 
+"Onions", 
+"Black Pepper", 
+"Mayonnaise" ],
+
+"Schezwan Paneer Roll": [ "Wheat Wrap", 
+"Paneer in Schezwan Sauce", 
+"Spring Onions", 
+"Shredded Cabbage", 
+"Vinegar" ],
+
+"Cheese Burst Frankie": [ "Paratha", 
+"Potato Patty", 
+"Liquid Cheese Sauce", 
+"Extra Cheese Shavings", 
+"Frankie Spice Mix" ],
+
+"Cheese Corn Balls": [ "Processed Cheese", 
+"Sweet Corn", 
+"Mashed Potatoes", 
+"Breadcrumbs", 
+"Oregano", 
+"Oil (for frying)" ],
+
+"Cheese Nachos": [ "Corn Tortilla Chips", 
+"Warm Cheese Sauce", 
+"Jalapeños", 
+"Diced Tomatoes", 
+"Spring Onions" ],
+
+"Cheese Sandwich": [ "Bread Slices", 
+"Butter", 
+"Multiple Cheese Slices", 
+"Grated Mozzarella", 
+"Black Pepper" ],
+
+"Cheese Burst Momos": [ "Momo Wrapper", 
+"Vegetable Stuffing", 
+"Cream Cheese Center", 
+"Steamed or Fried", 
+"Spicy Chutney" ],
+
+"Cheese Maggi": [ "Maggi Noodles", 
+"Maggi Tastemaker", 
+"Processed Cheese Slices", 
+"Butter", 
+"Vegetables" ],
+
+"Cheese Garlic Bread": [ "French Loaf or Baguette", 
+"Garlic Butter", 
+"Parsley", 
+"Mozzarella Cheese", 
+"Chilli Flakes" ],
+
+"Cheese Pakoda": [ "Cheese Cubes", 
+"Besan (Gram Flour) Batter", 
+"Ajwain", 
+"Turmeric", 
+"Chaat Masala" ],
+
+"Cheese Corn Toast": [ "Bread Slice", 
+"Boiled Corn", 
+"Cheese Spread", 
+"Green Chillies",
+"Grated Cheese (Broiled)" ],
+
+"Cheese Stuffed Paratha": [ "Whole Wheat Dough", 
+"Grated Cheese Filling", 
+"Green Chillies", 
+"Coriander", 
+"Ghee" ],
+
+"French Fries": [ "Starchy Potatoes", 
+"Cold Water Soak", 
+"Salt", 
+"Oil (for double frying)" ],
+
+"Peri Peri Fries": [ "French Fries", 
+"Peri Peri Seasoning", 
+"Dried Garlic Powder", 
+"Chilli Flakes" ],
+
+"Cheese Balls": [ "Mashed Potatoes", 
+"Cheese Center", 
+"Cornflour", 
+"Breadcrumbs", 
+"Herbs" ],
+
+"Garlic Bread": [ "Bread", 
+"Softened Butter", 
+"Minced Garlic", 
+"Oregano" ],
+
+"Waffle Fries": [ "Crinkle-cut Potatoes", 
+"Seasoned Flour", 
+"Salt", 
+"Oil" ],
+
+"Chilli Cheese Fries": [ "French Fries", 
+"Cheese Sauce", 
+"Green Chillies", 
+"Chilli Oil" ],
+
+"Curly Fries": [ "Spiralized Potatoes", 
+"Paprika Batter", 
+"Garlic Powder", 
+"Onion Powder" ],
+
+"Dabeli": [ "Pav Bun", 
+"Spiced Potato Mix", 
+"Dabeli Masala", 
+"Pomegranate Seeds", 
+"Masala Peanuts", 
+"Sev", 
+"Tamarind Chutney" ],
+
+"Samosa Pav": [ "Pav Bun", 
+"Fried Samosa", 
+"Green Chutney", 
+"Garlic Dry Chutney", 
+"Fried Green Chilli" ],
+
+"Bread Pakora": [ "Bread Slices", 
+"Spiced Potato Filling", 
+"Gram Flour (Besan) Batter", 
+"Deep Fried" ],
+
+"Chole Kulche": [ "Soft Kulcha", 
+"Dried White Peas (Matar) Curry", 
+"Ginger Juliennes", 
+"Green Chilli", 
+"Lemon" ],
+
+"Aloo Chaat": [ "Fried Potato Cubes", 
+"Chaat Masala", 
+"Lemon Juice", 
+"Coriander", 
+"Sweet & Spicy Chutneys" ],
+
+"Pav Bhaji": [ "Mashed Vegetable Gravy", 
+"Butter", 
+"Pav Buns", 
+"Onion", 
+"Lemon" ],
+
+"Vada Pav": [ "Pav Bun", 
+"Fried Potato Bonda", 
+"Garlic Chutney", 
+"Green Chutney" ],
+
+"Chaat": [ "Papdi or Tikki", 
+"Curd", 
+"Tamarind Chutney", 
+"Mint Chutney", 
+"Sev", 
+"Spices" ],
+
+"Sandwich": [ "Bread", 
+"Butter", 
+"Green Chutney", 
+"Cucumber", 
+"Tomato", 
+"Boiled Potato", 
+"Sandwich Masala" ],
+
+"Veg Burger": [ "Burger Bun", 
+"Mixed Veggie Patty", 
+"Lettuce", 
+"Tomato Slices", 
+"Eggless Mayonnaise", 
+"Tomato Ketchup" ],
+
+"Cheese Burger": [ "Burger Bun", 
+"Vegetable Patty", 
+"Cheddar Cheese Slice", 
+"Pickles", 
+"Onion Rings", 
+"Mustard Sauce", 
+"Mayonnaise" ],
+
+"Paneer Burger": [ "Burger Bun", 
+"Crispy Fried Paneer Slab", 
+"Spicy Mayo", 
+"Cabbage Slaw", 
+"Tandoori Sauce" ],
+
+"Double Patty Burger": [ "Burger Bun", 
+"Two Veggie Patties", 
+"Double Cheese Slices", 
+"Special Burger Sauce", 
+"Lettuce", "Onions" ],
+
+"BBQ Veg Burger": [ "Burger Bun", 
+"Smokey Veggie Patty", 
+"BBQ Sauce", 
+"Caramelized Onions", 
+"Jalapeños", 
+"Cheese" ],
+
+"Mexican Veg Burger": [ "Burger Bun", 
+"Corn & Bean Patty", 
+"Salsa", 
+"Guacamole", 
+"Nachos (for crunch)", 
+"Pepper Jack Cheese" ],
+
+"Crispy Corn Burger": [ "Burger Bun", 
+"Sweet Corn & Potato Patty", 
+"Spicy Aioli", 
+"Lettuce", 
+"Cheese" ],
+
+"Aloo Tikki Burger": [ "Burger Bun", 
+"Spiced Potato Patty", 
+"Mint Chutney", 
+"Sweet Tamarind Chutney", 
+"Onion Slices" ],
+
+"Schezwan Noodles": [ "Noodles", 
+"Schezwan Sauce", 
+"Garlic", 
+"Dry Red Chillies",
+"Mixed Vegetables" ],
+
+"Chilli Garlic Noodles": [ "Noodles", 
+"Burnt Garlic", 
+"Dry Red Chilli Flakes", 
+"Vinegar", "Green Beans" ]
+};
+
+function openModal(e, item){
+  e.stopPropagation();
+  if(!recipes[item]) return;
+
+  modal.style.display = "flex";
+  modalTitle.innerText = item;
+  modalList.innerHTML = recipes[item].map(i=>`<li>${i}</li>`).join("");
+
+  recipeLink.href =
+    "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(item + " recipe");
+}
+
+function closeModal(){
+  modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Sorter Challenge</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    
+    body {
+      background: linear-gradient(135deg, #e0f2f1, #80cbc4);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .game-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    #food-display {
+      font-size: 80px;
+      margin: 20px 0;
+      display: block;
+      animation: pop 0.3s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .veg-btn { background: #4caf50; color: white; }
+    .nonveg-btn { background: #f44336; color: white; }
+    .jain-btn { background: #ff9800; color: white; grid-column: span 2; }
+
+    button:active { transform: scale(0.95); }
+
+    #score { font-size: 20px; margin-bottom: 10px; color: #004d40; }
+    #timer { color: #d32f2f; font-weight: bold; }
+    
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div id="score">Points: 0 | Time: <span id="timer">20</span>s</div>
+
+  <div class="game-card">
+    <div id="start-screen">
+      <h2>🍜Food Sorter</h2>
+      <p>Quickly sort the food into correct categories!</p>
+      <br>
+      <button class="jain-btn" onclick="startGame()">Start Game</button>
+    </div>
+
+    <div id="game-play" class="hidden">
+      <span id="food-display">🥦</span>
+      <div class="btn-container">
+        <button class="veg-btn" onclick="check('veg')">Vegetarian</button>
+        <button class="nonveg-btn" onclick="check('nonveg')">Non-Veg</button>
+        <button class="jain-btn" onclick="check('jain')">Jain (No Root/Meat)</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <h2>Game Over!</h2>
+      <p id="final-score"></p>
+      <br>
+      <button class="jain-btn" onclick="location.reload()">Try Again</button>
+      <br><br>
+      <a href="/index.html/" style="text-decoration:none; color:#004d40;">🏠 Back to Home</a>
+      <a href="/GAME.html/" style="text-decoration:none; color:#004d40;">🎮 Back to Game</a>
+    </div>
+  </div>
+
+  <script>
+    const foodList = [
+      { emoji: '🥦', cat: 'veg' },
+      { emoji: '🍗', cat: 'nonveg' },
+      { emoji: '🍗', cat: 'nonveg' },
+      { emoji: '🌽', cat: 'jain' },
+      { emoji: '🥘', cat: 'veg' },
+      { emoji: '🥓', cat: 'nonveg' },
+      { emoji: '🥛', cat: 'jain' },
+      { emoji: '🍤', cat: 'nonveg' },
+      { emoji: '🥒', cat: 'jain' },
+      { emoji: '🍳', cat: 'nonveg' }
+    ];
+
+    let currentItem = {};
+    let score = 0;
+    let timeLeft = 20;
+    let timer;
+
+    function startGame() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('game-play').classList.remove('hidden');
+      nextItem();
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer').innerText = timeLeft;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function nextItem() {
+      currentItem = foodList[Math.floor(Math.random() * foodList.length)];
+      document.getElementById('food-display').innerText = currentItem.emoji;
+    }
+
+    function check(choice) {
+      if (choice === currentItem.cat) {
+        score += 10;
+      } else {
+        score -= 5;
+      }
+      document.getElementById('score').innerHTML = `Points: ${score} | Time: <span id="timer">${timeLeft}</span>s`;
+      nextItem();
+    }
+
+    function endGame() {
+      clearInterval(timer);
+      document.getElementById('game-play').classList.add('hidden');
+      document.getElementById('end-screen').classList.remove('hidden');
+      document.getElementById('final-score').innerText = `You scored ${score} points!`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:linear-gradient(135deg,#ff8a65,#ff7043);
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#ff9800;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff8f0;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffcc80;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffd180;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#ff9800;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🌮 Street Food</h1>
+  <p>India’s favorite flavors on the street</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥟 Chaat & QUICK BITES
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Pani Puri')">
+                  Pani Puri<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Bhel Puri')">Bhel Puri
+                  <span></span>
+                </li>
+                <li class="recipe-item" onclick="openModal(event,'Sev Puri')">
+                  Sev Puri</li>
+                <li class="recipe-item" onclick="openModal(event,'Corn Chaat')">
+                  Corn Chaat<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Papdi Chaat')">
+                  Papdi Chaat<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Raj Kachori')">
+                  Raj Kachori<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Dahi Puri')">
+                  Dahi Puri<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Dahi Bhalla')">
+                  Dahi Bhalla<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Aloo Chaat')">
+                  Aloo Chaat<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Paneer Chaat')">
+                  Paneer Chaat<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Fruit Chaat')">
+                  Fruit Chaat<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Ragda Patties')">
+                  Ragda Patties<span></span></li>
+              </ul>
+            
+      
+      </div>
+    </div>
+
+    <div class="dish"onclick="toggleDropdown(this)">
+          🥪 Snacks & FRIED ITEMS
+          <div class="dropdown">
+            <ul>
+                <li class="recipe-item" onclick="openModal(event,'Vada Pav')">Vada Pav<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Samosa')">Samosa<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Kachori')">Kachori<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Bread Pakora')">Bread Pakora<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Mirchi Bajji')">Mirchi Bajji<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Veg Cutlet')">Veg Cutlet<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Onion Pakora')">Onion Pakora<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Veg Lollipop')">Veg Lollipop<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Paneer Pakora')">Paneer Pakora<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Poha Cutlet')">Poha Cutlet<span></span></li>
+                <li class="recipe-item" onclick="openModal(event,'Batata Vada')">Batata Vada<span></span></li>
+              
+            </ul>
+          </div>
+        </div>
+    
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🌯 Rolls & Wraps
+      <div class="dropdown">
+        <ul>
+        
+            <li class="recipe-item" onclick="openModal(event,'Veg Frankie')">Veg Frankie<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Paneer Roll')">Paneer Roll<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Kathi Roll')">Kathi Roll<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Cheese Chilli Toast')">Cheese Chilli Toast<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Cheese Corn Roll')">Cheese Corn Roll<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Bombay Masala Toast')">Bombay Masala Toast<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Mumbai Veg Sandwich')">Mumbai Veg Sandwich<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Aloo Frankie')">Aloo Frankie<span></span></li>
+            <li class="recipe-item" onclick="openModal(event,'Grilled Sandwich')">Grilled Sandwich<span></span></li>
+  
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍜 Indo-Chinese
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Fried Rice')">Fried Rice<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Hakka Noodles')">Hakka Noodles<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Chilli Paneer')">Chilli Paneer<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Paneer Manchurian')">Paneer Manchurian<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Schezwan Noodles')">Schezwan Noodles<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Veg Momos')">Veg Momos<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Chowmein')">Chowmein<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Manchurian')">Manchurian<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Spring Roll')">Spring Roll<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Steamed Veg Momos')">Steamed Veg Momos<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Fried Momos')">Fried Momos<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Tandoori Momos')">Tandoori Momos<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Honey Chilli Potato')">Honey Chilli Potato<span></span></li>
+    
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      🍧 Sweet Treats
+      <div class="dropdown">
+        <ul>
+        <li class="recipe-item" onclick="openModal(event,'Kulfi')">Kulfi<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Falooda')">Falooda<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Jalebi')">Jalebi<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Rabri')">Rabri<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Malpua')">Malpua<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Shahi Tukda')">Shahi Tukda<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Gulkand Ice Cream')">Gulkand Ice Cream<span></span></li>
+      <li class="recipe-item" onclick="openModal(event,'Kesar Pista Kulfi')">Kesar Pista Kulfi<span></span></li>
+        
+
+        </ul>
+      </div>
+    </div>
+  
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥘REGIONAL INDIAN STREET FOOD
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Chole Kulche')">Chole Kulche<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Bedmi Puri')">Bedmi Puri<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Amritsari Kulcha')">Amritsari Kulcha<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Dabeli')">Dabeli<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Vadapav')">Vadapav<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Misal Pav')">Misal Pav<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Sabudana Vada')">Sabudana Vada<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Pav Bhaji')">Pav Bhaji<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Litti Chokha')">Litti Chokha<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Ghugni')">Ghugni<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Puchka')">Puchka<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Kerala Parotta')">Kerala Parotta<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Banana Fritters')">Banana Fritters<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Kothu Parotta')">Kothu Parotta<span></span></li>
+        </ul>
+        
+      </div>
+    </div>
+    <div class="dish" onclick="toggleDropdown(this)">
+      🌱 JAIN / VEGAN STREET 
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Jain Pav Bhaji')">Jain Pav Bhaji<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Jain Frankie')">Jain Frankie<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Plain Dosa')">Plain Dosa<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Jain Chaat')">Jain Chaat<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Steamed Corn')">Steamed Corn<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Fruit Chaat')">Fruit Chaat<span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dish" onclick="toggleDropdown(this)">
+      🥞 SOUTH INDIAN STREET
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Mysore Masala Dosa')">Mysore Masala Dosa<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Appam')">Appam<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Paniyaram')">Paniyaram<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Onion Uttapam')">Onion Uttapam<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Mini Idli')">Mini Idli<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Medu Vada')">Medu Vada<span></span></li>
+          <li class="recipe-item" onclick="openModal(event,'Kanda Vada')">Kanda Vada<span></span></li>
+        </ul>
+      </div>
+    </div>
+    
+
+
+    
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggleDropdown(card){
+    const drop = card.querySelector(".dropdown");
+    drop.style.display = drop.style.display === "block" ? "none" : "block";
+  }
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Bhel Puri": [
+  "Puffed Rice (Murmura)",
+  "Nylon Sev (Fine gram flour vermicelli)",
+  "Papdi (Crushed crispy flour crackers)",
+  "Boiled Potatoes (Cubed)",
+  "Finely Chopped Onions & Tomatoes",
+  "Tamarind-Date Chutney (Meethi Chutney)",
+  "Green Chili–Coriander Chutney (Teekha Chutney)",
+  "Roasted Peanuts",
+  "Fresh Coriander & Lemon Juice",
+  "Chaat Masala"
+],
+
+"Sev Puri": [
+  "Flat Crisp Papdi (Base)",
+  "Mashed Potatoes (Seasoned with salt)",
+  "Finely Chopped Onions",
+  "Garlic Chutney (Red)",
+  "Green Mint Chutney",
+  "Tamarind Chutney",
+  "Nylon Sev (Generous layer)",
+  "Chaat Masala & Amchur (Dry Mango Powder)",
+  "Fresh Coriander",
+  "Raw Mango (Seasonal garnish)"
+],
+
+"Corn Chaat": [
+  "Sweet Corn Kernels (Steamed)",
+  "Butter (Melted)",
+  "Finely Chopped Onions, Tomatoes & Cucumber",
+  "Green Chilies (Minced)",
+  "Chaat Masala",
+  "Red Chili Powder",
+  "Lemon Juice",
+  "Fresh Mint & Coriander Leaves"
+],
+
+"Papdi Chaat": [
+  "Crisp Flour Papdis",
+  "Boiled Chickpeas (Kabuli Chana)",
+  "Boiled Potato Cubes",
+  "Thick Whisked Yogurt (Slightly sweetened)",
+  "Tamarind Chutney",
+  "Green Chutney",
+  "Roasted Cumin Powder (Bhuna Jeera)",
+  "Red Chili Powder & Black Salt",
+  "Pomegranate Arils & Sev"
+],
+
+"Raj Kachori": [
+  "Large Hard-Shell Kachori (Fried)",
+  "Sprouted Moong Beans (Steamed)",
+  "Boiled Potato Cubes",
+  "Small Soft Vadas (Soaked in water)",
+  "Thick Sweetened Yogurt",
+  "Tamarind & Green Chutneys",
+  "Beetroot Juliennes & Ginger Matchsticks",
+  "Nylon Sev",
+  "Pomegranate Seeds",
+  "Chaat Masala"
+],
+
+"Dahi Puri": [
+  "Puri Shells (Hollow & Crispy)",
+  "Mashed Potatoes & Boiled Moong",
+  "Chilled Whisked Yogurt (Sweetened)",
+  "Tamarind-Date Chutney",
+  "Spicy Green Chutney",
+  "Red Chili Powder",
+  "Fine Sev",
+  "Fresh Coriander Leaves"
+],
+
+"Dahi Bhalla": [
+  "Urad Dal Vadas (Lentil dumplings, soaked and squeezed)",
+  "Heavy Whisked Yogurt (Creamy & Sweet)",
+  "Saunth (Dried Ginger–Tamarind Chutney)",
+  "Green Mint Chutney",
+  "Roasted Cumin Powder",
+  "Black Salt (Kala Namak)",
+  "Pomegranate Seeds",
+  "Ginger Juliennes"
+],
+
+"Aloo Chaat": [
+  "Potato Cubes (Deep-fried until golden brown)",
+  "Ginger (Finely chopped)",
+  "Green Chilies (Finely chopped)",
+  "Amchur (Dry Mango Powder)",
+  "Chaat Masala",
+  "Black Salt",
+  "Lemon Juice",
+  "Fresh Coriander",
+  "Green Chutney (Optional mix-in)"
+],
+
+"Paneer Chaat": [
+  "Paneer Cubes (Pan-seared until crispy)",
+  "Diced Onions & Bell Peppers",
+  "Chaat Masala",
+  "Black Pepper Powder",
+  "Lemon Juice",
+  "Green Chutney",
+  "Fresh Mint Leaves",
+  "Honey or Sugar (A pinch to balance spices)"
+],
+
+"Fruit Chaat": [
+  "Assorted Seasonal Fruits (Apple, Banana, Papaya, Pineapple, Grapes)",
+  "Special Fruit Chaat Masala",
+  "Roasted Cumin Powder",
+  "Black Pepper",
+  "Lemon Juice",
+  "Fresh Mint Leaves",
+  "Note: No water or sugar syrup needed; let natural juices release."
+],
+
+"Ragda Patties": [
+  "Aloo Patties (Mashed potato cakes, pan-fried)",
+  "Ragda (White pea curry made with turmeric and salt)",
+  "Finely Chopped Onions",
+  "Tamarind Chutney",
+  "Green Chutney",
+  "Garlic Chutney",
+  "Fine Sev",
+  "Fresh Coriander"
+],
+"Pani Puri": [
+  "Puri (Crispy, hollow semolina or wheat shells)",
+  "Teekha Pani (Spicy Water): Mint, Coriander, Green Chilies, Ginger, Black Salt, and Boiled Cumin Powder",
+  "Khatta-Meetha Pani (Tangy-Sweet Water): Tamarind pulp, Jaggery, and Seedless Dates",
+  "The Filling: Boiled Mashed Potatoes and Boiled Black Chickpeas (Kala Chana)",
+  "Optional Filling: Boiled Yellow/White Peas (Ragda)",
+  "Pani Puri Masala (A blend of Dry Mango Powder, Hing, and Peppercorns)",
+  "Salted Boondi (Added to the water for crunch)",
+  "Fresh Lemon Juice",
+  "Finely Chopped Coriander (for the water)"
+],
+
+"Vada Pav": [
+  "Pav (Soft White Buns)",
+  "Batata Vada (Spiced Potato Fritter)",
+  "Dry Garlic Chutney (Lasan Chutney)",
+  "Green Chili–Mint Chutney",
+  "Sweet Tamarind Chutney",
+  "Fried Green Chilies (Salted)",
+  "Butter (for toasting the pav)"
+],
+
+"Samosa": [
+  "Maida (All-purpose flour for the crust)",
+  "Ajwain (Carom seeds)",
+  "Ghee (Moyen – for a flaky crust)",
+  "Boiled Potatoes (Chunky mash)",
+  "Green Peas",
+  "Ginger–Green Chili Paste",
+  "Garam Masala & Amchur (Dry Mango Powder)",
+  "Whole Coriander Seeds (Crushed)",
+  "Oil (for deep frying)"
+],
+
+"Kachori": [
+  "Maida Crust",
+  "Yellow Moong Dal (Soaked and coarsely ground) or Onions",
+  "Besan (Gram flour – for binding)",
+  "Hing (Asafoetida)",
+  "Saunf (Fennel seeds – crushed)",
+  "Red Chili Powder & Turmeric",
+  "Oil (Fried on low heat for crispness)"
+],
+
+"Bread Pakora": [
+  "Bread Slices",
+  "Spiced Mashed Potato Stuffing",
+  "Besan (Gram flour) Batter",
+  "Ajwain & Turmeric",
+  "Green Chutney (Spread inside)",
+  "Oil (for deep frying)"
+],
+
+"Mirchi Bajji": [
+  "Bhavnagri Chilies (Large, mild green chilies)",
+  "Tamarind–Jaggery Paste (for stuffing)",
+  "Chaat Masala & Cumin Powder",
+  "Besan Batter",
+  "Rice Flour (for extra crunch)",
+  "Pinch of Baking Soda"
+],
+
+"Veg Cutlet": [
+  "Mashed Potatoes",
+  "Mixed Boiled Vegetables (Carrots, Beans, Peas, Corn)",
+  "Breadcrumbs (for coating)",
+  "Cornflour Slurry (for dipping)",
+  "Ginger–Garlic Paste",
+  "Garam Masala",
+  "Oil (for shallow or deep frying)"
+],
+
+"Onion Pakora": [
+  "Sliced Onions (Thinly sliced lengthwise)",
+  "Besan (Gram flour)",
+  "Rice Flour (for crispiness)",
+  "Green Chilies & Fresh Coriander",
+  "Turmeric & Carom Seeds (Ajwain)",
+  "Salt (to release onion moisture)",
+  "Note: No water is added; onions release their own juice to bind the batter."
+],
+
+"Veg Lollipop": [
+  "Mashed Mixed Vegetables",
+  "Boiled Potatoes",
+  "Ginger–Garlic Paste",
+  "Soy Sauce & Chili Sauce (for Indo-Chinese flavor)",
+  "Breadcrumbs & Cornflour",
+  "Ice-cream sticks (to form the lollipop shape)",
+  "Oil (for deep frying)"
+],
+
+"Paneer Pakora": [
+  "Paneer Cubes (Thick blocks)",
+  "Besan Batter (Spiced with ajwain and turmeric)",
+  "Chaat Masala (Sprinkled between paneer slices)",
+  "Green Chutney (Optional sandwich filling)",
+  "Oil (for deep frying)"
+],
+
+"Poha Cutlet": [
+  "Poha (Flattened rice – soaked and drained)",
+  "Boiled Mashed Potatoes",
+  "Finely Chopped Onions & Green Chilies",
+  "Roasted Peanuts (Crushed)",
+  "Lemon Juice & Sugar (A pinch)",
+  "Breadcrumbs (for coating)"
+],
+
+"Batata Vada": [
+  "Boiled Potatoes (Tempered with mustard seeds, curry leaves, and hing)",
+  "Ginger–Garlic–Green Chili Paste",
+  "Turmeric Powder",
+  "Besan Batter",
+  "Fresh Coriander",
+  "Oil (for deep frying)"
+],
+"Veg Frankie": [
+  "Maida Wrap (Handmade thin roti)", 
+  "Spiced Veggie Cutlet (Cylindrical shape)", 
+  "Frankie Masala (Chatpata spice mix)", 
+  "Vinegar-soaked Green Chilies", 
+  "Finely Chopped Onions", 
+  "Nylon Sev (Optional, for crunch)", 
+  "Tamarind & Chili Chutneys" ],
+
+"Paneer Roll": [ 
+  "Soft Roti or Paratha", 
+  "Paneer Cubes (Sautéed with onions and capsicum)", 
+  "Ginger-Garlic Paste", 
+  "Tandoori Masala or Frankie Masala", 
+  "Sliced Raw Onions", 
+  "Green Chutney & Mint Mayo", 
+  "Vinegar-Chili Water" ],
+
+"Kathi Roll": [ 
+  "Lacha Paratha (Layered flour flatbread)", 
+  "Stuffing (Paneer or Mix Veg tossed in bhuna masala)", 
+  "Sautéed Bell Peppers & Onions", 
+  "Chatpata Chaat Masala", 
+  "Fresh Lime Juice", 
+  "Green Chili & Coriander Chutney" ],
+
+"Cheese Chilli Toast": [ "Bread Slices (White or Brown)", 
+  "Processed Cheese (Grated)", 
+  "Finely Chopped Green Chilies", 
+  "Capsicum (Finely diced)", 
+  "Butter", 
+  "Garlic (Minced)", 
+  "Black Pepper Powder" ],
+
+"Cheese Corn Roll": [ "Bread Slices (Flattened) or Spring Roll Sheet", 
+  "Sweet Corn Kernels (Boiled)", 
+  "Grated Mozzarella or Processed Cheese", 
+  "Oregano & Chili Flakes", 
+  "Cornflour Slurry (to seal)", 
+  "Oil (for deep or shallow frying)" ],
+
+"Bombay Masala Toast": [ "Bread Slices", 
+  "Boiled Potato Slices", 
+  "Bombay Sandwich Chutney (Spicy & Garlicky)", 
+  "Sandwich Masala", 
+  "Onion, Tomato & Cucumber Slices", 
+  "Butter (Plenty for toasting)", 
+  "Nylon Sev (for topping after toasting)" ],
+
+"Mumbai Veg Sandwich": [ "Fresh White Bread", 
+  "Spicy Green Chutney", 
+  "Butter", 
+  "Boiled Potato Slices", 
+  "Beetroot (Boiled & Sliced)", 
+  "Cucumber, Onion & Tomato Slices", 
+  "Chaad Masala" ],
+
+"Aloo Frankie": [ "Maida Roti", 
+  "Crispy Potato Roll (Aloo Tikki style)", 
+  "Frankie Masala", 
+  "Pickled Onions", 
+  "Shredded Cabbage", 
+  "Green Chili Vinegar", 
+  "Sweet & Spicy Chutneys" ],
+
+"Grilled Sandwich": [ "Jumbo Bread Slices", 
+  "Mixed Veggie Stuffing (Potato, Peas, Corn)", 
+  "Green Chutney & Butter", 
+  "Grated Cheese", 
+  "Onions & Capsicum Rings", 
+  "Sandwich Masala", 
+  "Oil or Butter (for grilling marks)" ],
+
+"Fried Rice": [ "Long-Grain Basmati Rice (Cooked and cooled)", 
+  "Finely Chopped Carrots, Beans & Cabbage", 
+  "Spring Onion Greens", 
+  "Ginger-Garlic (Finely minced)", 
+  "Soy Sauce & Vinegar", 
+  "Black Pepper Powder", 
+  "MSG (Optional, for authentic street taste)" ],
+
+"Hakka Noodles": [ "Boiled Wheat Noodles", 
+  "Julienned Cabbage, Carrots & Bell Peppers (Thinly sliced)", 
+  "Sliced Onions", 
+  "Finely Minced Ginger & Garlic", 
+  "Light Soy Sauce (For a pale golden color)", 
+  "Vinegar", 
+  "White Pepper Powder", 
+  "Sesame Oil (For the authentic aroma)", 
+  "Spring Onion Greens (For garnish)", 
+  "Note: This version is subtle, non-greasy, and focuses on the crunch of the veggies." ],
+
+"Chowmein": [ "Boiled Wheat Noodles (Slightly thicker)", 
+"Shredded Cabbage & Rough-cut Carrots", 
+"Ginger-Garlic Paste", 
+"Dark Soy Sauce (For a deep brown color)", 
+"Green Chili Sauce", 
+"Red Chili Sauce (For the spicy kick)", 
+"Vinegar", 
+"Black Pepper Powder", 
+"MSG (Ajinomoto - used for that specific street taste)", 
+"Oil (Used generously for stir-frying)", 
+"Note: This version is oily, spicy, and tossed on high heat to get a smoky 'charred' flavor." ],
+
+"Chilli Paneer": [ "Paneer Cubes (Coated in cornflour and fried)", 
+"Diced Onions & Large Capsicum Pieces", 
+"Green Chilies (Slit)", 
+"Ginger-Garlic (Finely chopped)", 
+"Soy Sauce, Red Chili Paste & Vinegar", 
+"Cornflour Slurry (to thicken)", 
+"Spring Onions" ],
+
+"Manchurian": [ 
+  "Mix Veg Balls (Cabbage, Carrot, Onion) or Paneer Cubes", 
+  "Cornflour & Maida (for binding/coating)", 
+  "Finely Chopped Ginger, Garlic & Green Chilies", 
+  "Dark Soy Sauce", 
+  "Tomato Ketchup (for balance)", 
+  "Red Chili Sauce", 
+  "Spring Onion Greens" ],
+
+"Schezwan Noodles": [ 
+  "Boiled Noodles", 
+  "Schezwan Sauce (Garlic, Dried Red Chilies, Sichuan Peppercorns)", 
+  "Chopped Mixed Vegetables", 
+  "Soy Sauce", 
+  "Vinegar", 
+  "Spring Onions" ],
+
+"Veg Momos": [ 
+  "Maida Wrapper (Thinly rolled)", 
+  "Filling: Finely shredded Cabbage, Carrots & Spring Onions", 
+  "Ginger & Garlic (Minced)", 
+  "Soy Sauce & Black Pepper", 
+  "For Tandoori: Yogurt-based tikka marinade", 
+  "Served with: Spicy Red Chili-Garlic Chutney" ],
+
+"Spring Roll": [ 
+  "Spring Roll Wrappers (Thin pastry sheets)", 
+  "Filling: Sautéed Cabbage, Carrots & Noodles", 
+  "Soy Sauce & Vinegar", 
+  "Cornflour Slurry (for sealing)", 
+  "Oil (for deep frying until golden)" ],
+
+"Honey Chilli Potato": [ 
+  "Potato Fingers (Double-fried for extra crunch)", 
+  "Honey", 
+  "Red Chili Sauce or Paste", 
+  "Soy Sauce", 
+  "Sesame Seeds (Roasted, for garnish)", 
+  "Capsicum & Onions", "Vinegar" ],  
+
+  
+"Paneer Manchurian": [ 
+  "Paneer Cubes (Medium-sized)", 
+  "Cornflour & Maida (For the coating batter)", 
+  "Ginger-Garlic Paste (For the marinade)", 
+  "Finely Chopped Garlic (Large quantity for the sauce)", 
+  "Finely Chopped Ginger & Green Chilies", 
+  "Diced Onions & Capsicum (Bell Peppers)", 
+  "Dark Soy Sauce", 
+  "Red Chili Sauce", 
+  "Vinegar", 
+  "Tomato Ketchup (To balance the salt and spice)", 
+  "Black Pepper Powder", 
+  "Cornflour Slurry (To thicken the sauce)", 
+  "Spring Onion Greens (Garnish)" ],
+
+"Steamed Veg Momos": [ 
+  "Maida (All-purpose flour for the dough)", 
+  "Finely Shredded Cabbage & Carrots", 
+  "Minced Onions & Spring Onions", 
+  "Finely Minced Ginger & Garlic", 
+  "Black Pepper Powder", 
+  "Light Soy Sauce", 
+  "Oil (A teaspoon in the filling for moisture)", 
+  "Salt", 
+  "Note: These are delicate and translucent after steaming." ], 
+  
+"Fried Momos": [ 
+  "Steamed Momos (Fully cooked and cooled)", 
+  "Oil (For deep frying)", 
+  "Note: Fried until the outer skin becomes golden and crispy while the inside remains juicy." ],
+
+"Tandoori Momos": [ 
+  "Steamed Momos (The base)", 
+  "Thick Curd (Yogurt) Marinade", 
+  "Kashmiri Red Chili Powder (For color)", 
+  "Tandoori Masala & Kasuri Methi", 
+  "Ginger-Garlic Paste", 
+  "Mustard Oil", 
+  "Chaad Masala (Sprinkled after roasting)", 
+  "Note: Grilled in a Tandoor or oven to get a smoky, charred flavor." ],  
+
+"Kulfi": [ 
+  "Full-Cream Doodh (Milk)", 
+  "Cheeni (Sugar)", 
+  "Elaichi Powder (Cardamom)", 
+  "Khoya/Mawa (Thickening ke liye)", 
+  "Kattay hue Badam aur Pista", 
+  "Kesar (Saffron) strands" ],
+
+"Falooda": [ 
+  "Falooda Sev (Cornstarch vermicelli)", 
+  "Sabja Seeds (Basil seeds - bheegay hue)", 
+  "Thanda Gulab (Rose) Syrup", 
+  "Rabri ya Gaadha Doodh", 
+  "Vanilla ya Rose Ice Cream", 
+  "Kattay hue Dry Fruits", 
+  "Tooty Fruity (Optional)" ],
+
+"Jalebi": [ 
+  "Maida (All-purpose flour)", 
+  "Dahi (Fermentation ke liye)", 
+  "Cornflour (Crispiness ke liye)", 
+  "Chashni (Sugar syrup - Kesar aur Elaichi ke saath)", 
+  "Ghee (Deep frying ke liye)", 
+  "Pinch of Haldi ya Orange food color" ],
+
+"Rabri": [ 
+  "Full-Fat Doodh (Dheemi aanch par pakaya hua)", 
+  "Cheeni", 
+  "Elaichi Powder", 
+  "Kesar", 
+  "Lachha (Doodh ki malai ki layers)", 
+  "Badam aur Pista ki katran" ],
+
+"Malpua": [ 
+  "Maida aur Khoya ka batter", 
+  "Saunf (Fennel seeds - kooti hui)", 
+  "Doodh ya Dahi (Batter banane ke liye)", 
+  "Chashni (Sugar syrup me dubane ke liye)", 
+  "Ghee (Shallow fry karne ke liye)", 
+  "Rabri (Upar se daalne ke liye)" ],
+
+"Shahi Tukda": [ 
+  "Bread Slices (Trikon katti hui)", 
+  "Ghee (Bread fry karne ke liye)", 
+  "Gaadhi Rabri", 
+  "Sugar Syrup (Bread soak karne ke liye)", 
+  "Kesar aur Elaichi", 
+  "Chandi ka Vark (Decoration ke liye)", 
+  "Dry Fruits" ],
+
+"Gulkand Ice Cream": [ 
+  "Doodh aur Heavy Cream", 
+  "Gulkand (Rose petal preserve)", 
+  "Condensed Milk", 
+  "Sookhi Gulab ki pattiyan (Dried rose petals)", 
+  "Pinch of Pink color (Optional)" ],
+
+"Kesar Pista Kulfi": [ 
+  "Gaadha Doodh (Rabri jaisa)", 
+  "Pista Paste aur Kattay hue Pista", 
+  "Dher saara Kesar (Doodh me bheega hua)", 
+  "Elaichi Powder", 
+  "Cheeni", 
+  "Mawa (Texture ke liye)" ],
+  
+"Chole Kulche": [ 
+  "Safed Matar (Dried white peas - ublay hue)", 
+  "Kulche (Maida bread - tave par sekha hua)", 
+  "Tamatar, Pyaaz aur Hari Mirch (Barik katta hua)", 
+  "Imli ki Chutney (Khattas ke liye)", 
+  "Chole Masala, Amchur aur Kala Namak", 
+  "Adrak ke lachhe aur Hara Dhania", 
+  "Nimbu ka ras" ],
+
+"Bedmi Puri": [ 
+  "Gehu ka Atta aur Sooji (Casing ke liye)", 
+  "Urad Dal (Bheegi aur dardari pisi hui - stuffing ke liye)", 
+  "Saunf, Hing aur Lal Mirch Powder", 
+  "Garam Masala", 
+  "Oil (Deep frying ke liye)", 
+  "Note: Isse hamesha Teekhi Aloo ki Sabzi ke saath serve karein." ],
+
+"Amritsari Kulcha": [ 
+  "Maida (Dough ke liye)", 
+  "Makkhan (Layers banane ke liye)", 
+  "Stuffing: Ublay Aloo, Pyaaz, Paneer aur Anaardana", 
+  "Kasoori Methi aur Ajwain", 
+  "Hari Mirch aur Adrak", 
+  "Note: Isse Tandoor ya tave par crisp hone tak pakayein aur upar se dher saara makkhan lagayein." ],
+
+"Dabeli": [ 
+  "Pav (Buns)", 
+  "Dabeli Masala me milaye hue ublay Aloo", 
+  "Masala Moongfali (Peanuts)", 
+  "Anaar ke daane (Pomegranate)", 
+  "Nylon Sev", 
+  "Meethi Imli Chutney aur Teekhi Lehsun Chutney", 
+  "Ghee ya Butter (Sikhne ke liye)" ],
+
+"Vadapav": [ 
+  "Pav", 
+  "Batata Vada (Besan me lipta hua spiced aloo bonda)", 
+  "Sukhi Lehsun ki Chutney (Red garlic chutney)", 
+  "Hari Chutney", 
+  "Tali hui Hari Mirch (Namak ke saath)", 
+  "Makkhan (Optional)" ],
+
+"Misal Pav": [ 
+  "Matki (Sprouted moth beans - cooked in spicy gravy)", 
+  "Kat ya Rassa (Teekhi gravy)", 
+  "Farsan ya Chivda (Upar se daalne ke liye)", 
+  "Barik Pyaaz aur Hara Dhania", 
+  "Nimbu ka tukda", 
+  "Pav (Makkhan ke saath sekha hua)" ],  
+
+"Sabudana Vada": [
+  "Sabudana (Sago pearls - soaked until soft)", 
+  "Boiled Mashed Potatoes (for binding)", 
+  "Roasted Peanuts (Coarsely crushed)", 
+  "Finely Chopped Green Chilies & Ginger", 
+  "Fresh Coriander Leaves", 
+  "Cumin Seeds (Jeera)", 
+  "Lemon Juice & a pinch of Sugar", 
+  "Oil (for deep frying)" ],
+
+"Pav Bhaji": [ 
+  "Mixed Vegetables (Potatoes, Peas, Cauliflower, Carrots - boiled and mashed)", 
+  "Butter (Plenty of it)", "Finely Chopped Onions & Capsicum", 
+  "Tomatoes (Pureed or finely chopped)", 
+  "Ginger-Garlic Paste", "Pav Bhaji Masala", 
+  "Kashmiri Red Chili Powder (for color)", 
+  "Fresh Coriander & Kasuri Methi", 
+  "Soft Pav Buns (Toasted with butter)" ],
+
+"Litti Chokha": [ 
+  "Litti: Whole wheat flour dough balls stuffed with Sattu (roasted gram flour)", 
+  "Sattu Filling: Mustard oil, Kalonji, Ajwain, chopped Ginger, Garlic, and Pickle Masala", 
+  "Chokha: Roasted Eggplant (Baingan), Boiled Potatoes, and Roasted Tomatoes (all mashed together)", 
+  "Chokha Seasoning: Raw Mustard Oil, Green Chilies, Garlic, and Onions", "Ghee (for dipping the hot Littis)" ],
+
+"Ghugni": [ 
+  "Dried Yellow Peas (Vatana - soaked and boiled)", 
+  "Finely Chopped Onions & Tomatoes", 
+  "Ginger-Garlic Paste", 
+  "Green Chilies", 
+  "Roasted Cumin & Dry Red Chili Powder (Bhaja Masala)", 
+  "Turmeric & Garam Masala", 
+  "Garnish: Chopped Onions, Fresh Coriander, and Coconut bits" ],
+
+"Puchka": [ 
+  "Puchka Shells (Wheat and Semolina)", 
+  "Filling: Boiled Mashed Potatoes, Boiled Black Chickpeas, and Yellow Peas", 
+  "Spices: Gondhoraj Lemon juice, Black Salt, and Roasted Cumin-Chili powder", 
+  "Tamarind Water: Spicy, tangy water made with Tamarind pulp, Green Chili paste, and Mint" ],
+
+"Kerala Parotta": [ 
+  "Maida (All-purpose flour)", 
+  "Oil or Ghee", 
+  "Water & a pinch of Salt", 
+  "Sugar (Optional, for golden color)", 
+  "Technique: Multi-layered flaky bread made by pleating and rolling the dough into a spiral before flattening and frying on a tawa." ],
+
+"Banana Fritters": [ 
+  "Ripe Nendran Bananas (Long Kerala variety)", 
+  "Maida (All-purpose flour)", 
+  "Rice Flour (for crispness)", 
+  "Turmeric Powder (for yellow color)", 
+  "Sugar", 
+  "A pinch of Cumin seeds", 
+  "Coconut Oil (for authentic deep frying)" ],
+
+"Kothu Parotta": [ 
+  "Shredded Kerala Parotta", 
+  "Salna (Spicy Veg or Meat gravy)", 
+  "Finely Chopped Onions, Tomatoes & Green Chilies", 
+  "Ginger-Garlic Paste", 
+  "Fennel Seeds (for tempering)", 
+  "Fresh Curry Leaves", 
+  "Note: Everything is chopped together on a hot griddle using metal blades." ], 
+
+"Jain Pav Bhaji": [ 
+  "Raw Banana (Boiled and mashed as a potato substitute)", 
+  "Fresh Green Peas & Cauliflower (Boiled and mashed)", 
+  "Finely Chopped Tomatoes & Green Bell Peppers", 
+  "Butter (Amul or similar)", 
+  "Jain Pav Bhaji Masala (No onion-garlic content)", 
+  "Kashmiri Red Chili Powder", 
+  "Fresh Coriander & Lemon Juice", 
+  "Pav Buns (Toasted with butter)" ],
+
+"Jain Frankie": [ 
+  "Maida Wrap (Thin handmade roti)", 
+  "Raw Banana Tikki (Spiced with green chilies and ginger)", 
+  "Frankie Masala", 
+  "Vinegar-soaked Green Chilies", 
+  "Finely Shredded Cabbage & Capsicum", 
+  "Coriander Chutney (Made without garlic)", 
+  "Cheese (Optional)" ],
+
+"Plain Dosa": [ 
+  "Fermented Batter (3 parts Rice : 1 part Urad Dal)", 
+  "Pinch of Fenugreek Seeds (Methi - added during soaking)", 
+  "Salt", 
+  "Oil or Ghee (For roasting)", 
+  "Note: Spread thinly on a hot tawa for a paper-crisp texture." ],
+
+"Jain Chaat": [ 
+  "Crispy Papdi or Moong Sprouts", 
+  "Boiled Raw Banana Cubes (Substitute for potatoes)", 
+  "Sweetened Whisked Yogurt", "Date-Tamarind Chutney", 
+  "Green Mint Chutney (No garlic)", 
+  "Nylon Sev", 
+  "Pomegranate Arils & Fresh Coriander" ],
+
+"Steamed Corn": [ 
+  "Sweet Corn Kernels (Freshly steamed)", 
+  "Melted Butter", 
+  "Black Pepper Powder", 
+  "Black Salt (Kala Namak)", 
+  "Lemon Juice", 
+  "A pinch of Red Chili Powder (Optional)" ],
+
+"Fruit Chaat": [ 
+  "Assorted Seasonal Fruits (Apple, Guava, Pineapple, Pomegranate, Banana)", 
+  "Fresh Lemon Juice", 
+  "Special Fruit Chaat Masala", 
+  "Roasted Cumin Powder (Bhuna Jeera)", 
+  "Black Pepper Powder", 
+  "Fresh Mint Leaves" ],
+
+"Mysore Masala Dosa": [ 
+  "Fermented Rice & Urad Dal Batter", 
+  "Mysore Chutney (Spicy red chutney with roasted chana dal, garlic, and dry red chilies)", 
+  "Potato Palya (Mashed potato stuffing with mustard seeds and curry leaves)", 
+  "Butter or Ghee (For a crispy texture)", 
+  "Onion & Fresh Coriander (Finely chopped for the topping)" ],
+
+"Appam": [ 
+  "Raw Rice & Cooked Rice (Ground together)", 
+  "Fresh Grated Coconut", 
+  "Yeast or Toddy (For fermentation)", 
+  "A pinch of Sugar & Salt", 
+  "Coconut Milk (Added to the batter for richness)", 
+  "Note: These are lacy and crispy at the edges with a soft, spongy center." ],
+
+"Paniyaram": [ 
+  "Fermented Dosa Batter", 
+  "Finely Chopped Onions, Green Chilies & Ginger", 
+  "Curry Leaves & Mustard Seeds (Tempering)", 
+  "Grated Carrots (Optional)", 
+  "Oil (For cooking in the Paniyaram mold)" ],
+
+"Onion Uttapam": [ 
+  "Thick Fermented Dosa Batter", 
+  "Finely Chopped Onions (Generous amount)", 
+  "Green Chilies & Fresh Coriander", 
+  "Podhi Masala (Gunpowder - optional sprinkle)", 
+  "Oil or Ghee" ],
+
+"Mini Idli": [ 
+  "Parboiled Rice & Urad Dal Batter (Thick consistency)", 
+  "Ghee (For dipping or drizzling)", 
+  "Sambar (For soaking)", 
+  "Podhi (Gunpowder) for garnish" ],
+
+"Medu Vada": [ 
+  "Urad Dal (Soaked and ground to a thick, fluffy paste)", 
+  "Whole Peppercorns", 
+  "Finely Chopped Curry Leaves & Ginger", 
+  "Hing (Asafoetida)", 
+  "Green Chilies", 
+  "Oil (For deep frying)" ],
+
+"Kanda Vada": [ 
+  "Thinly Sliced Onions", 
+  "Besan (Gram Flour)", 
+  "Rice Flour (For extra crunch)", 
+  "Ajwain (Carom Seeds)", 
+  "Green Chilies & Turmeric", 
+  "Fresh Coriander", 
+  "Note: No water is added; the onions are squeezed with salt to release moisture." ]
+
+  };
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + "street food style recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+  </script>
+  
+
+</body>
+</html>

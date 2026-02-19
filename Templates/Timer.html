@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef’s Fun Timer 🍳</title>
+
+<style>
+:root {
+  --primary:#ff7a18;
+  --secondary:#ff3d00;
+  --bg:#fff8f0;
+  --dark:#2d3436;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.timer-card{
+  background:white;
+  padding:35px;
+  border-radius:35px;
+  width:460px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.15);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+h2{margin-bottom:10px}
+
+.chef-msg{
+  font-size:.9rem;
+  color:#777;
+  margin-bottom:20px;
+}
+
+/* Circle */
+.circle-container{
+  position:relative;
+  width:220px;
+  height:220px;
+  margin:0 auto 25px;
+}
+
+svg{transform:rotate(-90deg)}
+
+circle{
+  fill:none;
+  stroke-width:12;
+  stroke-linecap:round;
+}
+
+.bg-circle{stroke:#eee}
+
+.progress-circle{
+  stroke:var(--primary);
+  stroke-dasharray:628;
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset 1s linear, stroke .3s;
+}
+
+.time-display{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:3rem;
+  font-weight:900;
+}
+
+.bounce{
+  animation:bounce .6s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+/* Presets */
+.presets{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.preset-btn{
+  border:2px solid #ffccbc;
+  background:#fff3e0;
+  border-radius:12px;
+  padding:10px 5px;
+  font-size:.8rem;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.preset-btn:hover{
+  background:var(--primary);
+  color:white;
+}
+
+/* Inputs */
+.input-group{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border-radius:10px;
+  border:2px solid #eee;
+  text-align:center;
+  font-size:1rem;
+}
+
+.main-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:20px;
+  background:var(--primary);
+  color:white;
+  font-size:1.1rem;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(255,122,24,.4);
+}
+
+.reset-btn{
+  margin-top:12px;
+  border:none;
+  background:none;
+  cursor:pointer;
+  color:#888;
+  text-decoration:underline;
+}
+
+/* DONE STATE */
+.done{
+  background:#fff0e6;
+}
+
+.done .time-display{
+  color:var(--secondary);
+  animation:bounce .5s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="timer-card" id="card">
+  <h2>👨‍🍳 Chef’s Timer</h2>
+  <div class="chef-msg" id="msg">Waiting for delicious food…</div>
+
+  <div class="circle-container">
+    <svg width="220" height="220">
+      <circle class="bg-circle" cx="110" cy="110" r="100"/>
+      <circle id="progress" class="progress-circle" cx="110" cy="110" r="100"/>
+    </svg>
+    <div class="time-display" id="display">00:00</div>
+  </div>
+
+  <div class="presets">
+    <button class="preset-btn" onclick="setTimer(300,'Boiling eggs 🥚')">🥚 5m</button>
+    <button class="preset-btn" onclick="setTimer(600,'Cooking pasta 🍝')">🍝 10m</button>
+    <button class="preset-btn" onclick="setTimer(1200,'Making curry 🍛')">🍛 20m</button>
+  </div>
+  
+  <div class="input-group">
+<input type="number" id="min" placeholder="Min">
+<input type="number" id="sec" placeholder="Sec">
+  </div>
+  <button class="main-btn" onclick="reset()">Reset</button>
+  <br><br>
+  <button class="main-btn" id="start" onclick="toggle()">START COOKING</button>
+ 
+<br><a href="/index.html/" style="color:#e65100;font-weight:bold">🏠 Back to Home</a>
+<br> <a href="/GAME.html/" style="color:#e65100;font-weight:bold">🎮Play Games while you food is getting Ready</a>
+</div>
+
+<script>
+let timeLeft=0,total=0,timer=null;
+
+const display=document.getElementById("display");
+const progress=document.getElementById("progress");
+const startBtn=document.getElementById("start");
+const msg=document.getElementById("msg");
+const card=document.getElementById("card");
+
+function setTimer(sec,text){
+  reset();
+  timeLeft=sec;
+  total=sec;
+  msg.innerText=text;
+  update();
+}
+
+function update(){
+  if(!total) return;
+  const m=Math.floor(timeLeft/60);
+  const s=timeLeft%60;
+  display.innerText=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+  progress.style.strokeDashoffset=628-(timeLeft/total)*628;
+
+  if(timeLeft<10) progress.style.stroke="var(--secondary)";
+}
+
+function toggle(){
+  if(timer){
+    clearInterval(timer);
+    timer=null;
+    startBtn.innerText="RESUME";
+    msg.innerText="⏸️ Chef is waiting…";
+    return;
+  }
+
+  if(!timeLeft){
+    const m=+min.value||0;
+    const s=+sec.value||0;
+    if(!m&&!s) return;
+    timeLeft=m*60+s;
+    total=timeLeft;
+  }
+
+  msg.innerText="🔥 Cooking in progress…";
+  startBtn.innerText="PAUSE";
+
+  timer=setInterval(()=>{
+    timeLeft--;
+    update();
+    if(timeLeft<=0){
+      clearInterval(timer);
+      timer=null;
+      card.classList.add("done");
+      display.innerText="DONE!";
+      msg.innerText="🎉 Food is READY!";
+      startBtn.innerText="YUMMY!";
+      new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg").play();
+    }
+  },1000);
+}
+
+function reset(){
+  clearInterval(timer);
+  timer=null;
+  timeLeft=0;
+  total=0;
+  display.innerText="00:00";
+  progress.style.strokeDashoffset=0;
+  progress.style.stroke="var(--primary)";
+  startBtn.innerText="START COOKING";
+  msg.innerText="Waiting for delicious food…";
+  card.classList.remove("done");
+  min.value="";
+  sec.value="";
+}
+</script>
+
+</body>
+</html>
+

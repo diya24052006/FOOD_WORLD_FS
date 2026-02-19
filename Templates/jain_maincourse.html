@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegan Food | What to Cook Today</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#fff8f0;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  position:relative;
+  text-align:center;
+  padding:40px 20px;
+  background:#ff9800;
+  color:white;
+}
+
+header h1{font-size:2.5rem;}
+header p{margin-top:10px;}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:10px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.drawer a:hover{color:#ff9800;}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* CONTENT */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.dish{
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.dish:hover{transform:translateY(-5px);}
+
+.dropdown{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff8f0;
+  border-radius:8px;
+}
+
+.dropdown ul{
+  margin-left:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#ffcc80;
+  margin-top:40px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1100;
+}
+
+.modal-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.user-guide{
+  text-align:center;
+  background:#fff3e0;
+  color:#e65100;
+  padding:10px 15px;
+  font-size:0.95rem;
+  border-bottom:1px solid #ffd180;
+}
+
+.recipe-item{
+  cursor:pointer;
+  padding:6px 0;
+}
+
+.recipe-item span{
+  font-size:0.85rem;
+  opacity:0.7;
+  margin-left:6px;
+}
+
+.recipe-item:hover{
+  color:#ff9800;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/veg_maincourse.html/">🥦 Veg</a>
+  <a href="/nonveg_maincourse.html/">🍗 Non-Veg</a>
+  <a href="/vegan_maincourse.html/">🌱 Vegan</a>
+  <a href="/jain_maincourse.html/">🕉️Jain</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<header>
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>🕉️Jain Ideas</h1>
+   <br> <p>Simple Food, Sacred Values.</p>
+</header>
+<div class="user-guide">
+  👉 Tap a food category to explore dishes • Tap a dish to unlock its recipe
+</div>
+
+<div class="container">
+  <div class="grid">
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      Paneer Dishes (Jain)
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Paneer Butter Masala')">
+            Paneer Butter Masala (Cashew & Tomato base)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Shahi Paneer')">
+            Shahi Paneer (White Gravy with Melon Seeds)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Kadai Paneer')">
+            Kadai Paneer (Bell Peppers & Fresh Ground Spices)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Palak Paneer')">
+            Palak Paneer (Jain)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Paneer Bhurji')">
+            Paneer Bhurji (Crumbs with Tomatoes & Green Chilies) <span></span>
+          </li>
+          
+
+        </ul>
+      </div>
+    </div>
+
+    
+    
+        <div class="dish" onclick="toggleDropdown(this)">
+          Roti / Bread
+          <div class="dropdown">
+            <ul>
+              <li class="recipe-item" onclick="openModal(event,'Butter Phulka')">
+                Butter Phulka<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Jain Naan')">
+                Jain Naan (No Yeast/Egg, No Garlic)<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Paneer Kulcha')">
+                Paneer Kulcha<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Bajra Roti')">
+                Bajra Roti<span></span>
+              </li>
+              <li class="recipe-item" onclick="openModal(event,'Missi Roti')">
+                Missi Roti (Gram Flour & Spices)<span></span>
+              </li>
+              
+    
+            </ul>
+          </div>
+        </div>
+    
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      Veg Curries (Jain)
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Navratan Korma')">
+            Navratan Korma (Fruits, Nuts & Mixed Veggies)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Kela Gobi')">
+            Kela Gobi (Raw Banana & Cauliflower)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Dum Kela')">
+            Dum Kela (Slow-cooked Spiced Raw Banana)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Veg Korma')">
+            Veg Korma (Coconut & Cashew Milk base)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Gatte ki Sabzi')">
+            Gatte ki Sabzi (Gram Flour Dumplings)<span></span>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      Dal
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Dal Tadka')">
+            Dal Tadka (Yellow Mung with Hing & Cumin)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Dal Makhani')">
+            Dal Makhani (Slow-cooked Urad Dal & Cream)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Dum Kela')">
+            Dum Kela (Slow-cooked Spiced Raw Banana)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Rajma')">
+            Rajma (Red Kidney Beans in Tomato Gravy)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Chole')">
+            Chole (Chickpeas with Dry Ginger & Amchur)<span></span>
+          </li>
+
+          
+          
+          
+        </ul>
+      </div>
+    </div>
+
+    <div class="dish" onclick="toggleDropdown(this)">
+      Rice Based
+      <div class="dropdown">
+        <ul>
+          <li class="recipe-item" onclick="openModal(event,'Jain Veg Biryani')">
+            Jain Veg Biryani (Raw Banana & Veggies)</li>
+          <li class="recipe-item" onclick="openModal(event,'Jeera Rice')">
+            Jeera Rice<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Lemon Rice')">
+            Lemon Rice<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Vegetable Pulao')">
+            Vegetable Pulao (Peas, Beans & Corn)<span></span>
+          </li>
+          <li class="recipe-item" onclick="openModal(event,'Coconut Rice')">
+            Coconut Rice</li>
+          <li class="recipe-item" onclick="openModal(event,'Tamarind Rice')">
+            Tamarind Rice</li>
+          <li class="recipe-item" onclick="openModal(event,'Vagharelo Bhaat')">
+            Vagharelo Bhaat</li>
+          <li class="recipe-item" onclick="openModal(event,'Kesar Dry Fruit Pulao')">
+            Kesar Dry Fruit Pulao</li>
+          <li class="recipe-item" onclick="openModal(event,'Paneer Tawa Pulao')">
+            Paneer Tawa Pulao</li>           
+
+        </ul>
+      </div>
+    </div>
+  
+    
+  </div>
+</div>
+
+<footer>
+© 2026 Food World | What to Cook Today
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">❌</span>
+    <h2 id="modalTitle"></h2>
+    <ul id="modalList"></ul>
+    <BR><a id="recipeLink" target="_blank"
+       style="background:#ff9800;color:white;padding:10px 18px;border-radius:12px;text-decoration:none;">
+      ▶ View Recipes
+    </a>
+  </div>
+</div>
+
+<script>
+  /* ELEMENT REFERENCES */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalList = document.getElementById("modalList");
+  const recipeLink = document.getElementById("recipeLink");
+  
+  /* DROPDOWN */
+  function toggleDropdown(card){
+    const drop = card.querySelector(".dropdown");
+    drop.style.display = drop.style.display === "block" ? "none" : "block";
+  }
+  
+  /* DRAWER */
+  function openDrawer(){
+    drawer.style.left = "0";
+    overlay.style.display = "block";
+  }
+  
+  function closeDrawer(){
+    drawer.style.left = "-260px";
+    overlay.style.display = "none";
+  }
+  
+  /* RECIPE DATA */
+  const recipes = {
+"Paneer Butter Masala": [ "Paneer (Cubes)", 
+"Tomatoes (Pureed)", 
+"Cashews (Soaked & Pasted)", 
+"Butter & Oil", 
+"Green Chilies", 
+"Turmeric Powder", 
+"Kashmiri Red Chili Powder", 
+"Coriander Powder", 
+"Garam Masala (No Onion/Garlic version)", 
+"Sugar or Jaggery (A pinch)", 
+"Kasuri Methi", 
+"Fresh Cream", 
+"Salt" ],
+
+"Shahi Paneer": [ "Paneer (Cubes)", 
+"Melon Seeds (Magajtari - Soaked & Pasted)", 
+"Cashews (Soaked & Pasted)", 
+"Fresh Curd (Yogurt - Whisked)", 
+"Fresh Cream (Malai)", 
+"Ghee or Butter", 
+"Green Cardamom & Cloves", 
+"Cinnamon Stick", 
+"Green Chilies (Slit for flavor, not heat)", 
+"White Pepper Powder (or Black Pepper)", 
+"Coriander Powder", 
+"Saffron (Kesar) strands", 
+"Sugar (A pinch)", 
+"Salt" ],
+
+"Palak Paneer": [ "Paneer (Cubes)", 
+"Spinach (Blanched & Pureed)", 
+"Green Chilies", 
+"Oil or Ghee", 
+"Cumin Seeds", 
+"Turmeric Powder", 
+"Kashmiri Red Chili Powder", 
+"Kasuri Methi", 
+"Fresh Cream", 
+"Salt" ],
+
+"Kadai Paneer": [ "Paneer (Cubes)", 
+"Bell Peppers (Capsicum - Cubed)", 
+"Tomatoes (Chopped & Pureed)", 
+"Oil", 
+"Coriander Seeds (Crushed)", 
+"Dry Red Chilies", 
+"Turmeric Powder", 
+"Red Chili Powder", 
+"Coriander Powder", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Paneer Bhurji": [ "Paneer (Crumbling/Grated)", 
+"Bell Peppers (Finely Chopped)", 
+"Tomatoes (Finely Chopped)", 
+"Green Chilies", 
+"Cumin Seeds", 
+"Turmeric Powder", 
+"Red Chili Powder", 
+"Asafoetida (Hing - Wheat-based/Jain version)", 
+"Oil or Butter", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Navratan Korma": [ "Mixed Vegetables (Cauliflower, Peas, Beans, Carrots)", 
+"Fruits (Pineapple, Pomegranate, Apple)", 
+"Nuts (Cashews, Almonds, Pistachios, Raisins)", 
+"Paneer (Cubes)", 
+"Cashew & Melon Seed Paste", 
+"Fresh Cream", 
+"Ghee", 
+"Green Cardamom & Cloves", 
+"White Pepper Powder", 
+"Salt" ],
+
+"Veg Korma": [ "Mixed Vegetables (Cauliflower, Peas, Beans)", 
+"Fresh Grated Coconut (or Coconut Milk)", 
+"Cashew Nuts (Pasted)", 
+"Green Chilies", 
+"Cumin Seeds", 
+"Whole Spices (Cinnamon, Cardamom)", 
+"Oil", 
+"Salt", 
+"Fresh Cilantro" ],
+
+"Kela Gobi": [ "Raw Banana (Kela - Cubed)", 
+"Cauliflower (Gobi - Florets)", 
+"Tomatoes (Chopped)", 
+"Oil", 
+"Cumin Seeds", 
+"Asafoetida (Hing)", 
+"Turmeric Powder", 
+"Red Chili Powder", 
+"Coriander Powder", 
+"Dry Mango Powder (Amchur)", 
+"Salt" ],
+
+"Dum Kela": [ "Raw Banana (Peeled & Cubed)", 
+"Yogurt (Curd)", 
+"Oil", 
+"Bay Leaf", 
+"Kashmiri Red Chili Powder", 
+"Fennel Powder (Saunf)", 
+"Dry Ginger Powder", 
+"Garam Masala", 
+"Salt" ],
+
+"Paneer Kulcha": [ "All-Purpose Flour (Maida)", 
+"Yogurt (Curd)", 
+"Baking Powder & Baking Soda", 
+"Sugar", 
+"Oil", 
+"Warm Water (to knead)", 
+"Filling: Grated Paneer", 
+"Filling: Green Chilies (Finely Chopped)", 
+"Filling: Coriander Leaves", 
+"Filling: Chaat Masala & Garam Masala", 
+"Topping: Nigella Seeds (Kalonji) or Sesame Seeds", 
+"Butter (for brushing)", 
+"Salt" ],
+
+"Gatte ki Sabzi": [ "Gram Flour (Besan - for Gatte)", 
+"Yogurt (for dough and gravy)", 
+"Oil", "Carom Seeds (Ajwain)", 
+"Cumin Seeds", 
+"Asafoetida (Hing)", 
+"Turmeric & Red Chili Powder", 
+"Coriander Powder", 
+"Kasuri Methi", 
+"Salt" ],
+
+"Bajra Roti": [ "Bajra Flour (Pearl Millet)", 
+"Warm Water (Essential for binding)", 
+"Salt", 
+"Dry Flour (for dusting)", 
+"Ghee or White Butter (for topping)" ],
+
+"Missi Roti": [ "Whole Wheat Flour (Atta)", 
+"Gram Flour (Besan)", 
+"Green Chilies (Finely Chopped)", 
+"Carom Seeds (Ajwain)", 
+"Dry Pomegranate Seeds (Anardana) or Amchur Powder", 
+"Turmeric Powder", 
+"Kashmiri Red Chili Powder", 
+"Kasuri Methi (Dried Fenugreek Leaves)", 
+"Fresh Cilantro (Dhania)", 
+"Asafoetida (Hing - Jain version)", 
+"Oil or Ghee (for the dough and for brushing)", 
+"Warm Water (for kneading)", 
+"Salt" ],
+
+"Jain Naan": [ "All-Purpose Flour (Maida)", 
+"Yogurt (Curd - acts as the fermenting agent)", 
+"Baking Powder", 
+"Baking Soda", 
+"Sugar (to help with browning)", 
+"Oil", 
+"Warm Water (to knead a soft dough)", 
+"Topping: Black Sesame Seeds or Nigella Seeds (Kalonji)", 
+"Topping: Fresh Cilantro (Chopped)", 
+"Butter (for brushing)", 
+"Salt" ],
+"Butter Phulka": [ "Whole Wheat Flour (Atta)", 
+"Water", 
+"Salt (Optional)", 
+"Butter (Salted or Unsalted - for brushing after cooking)" ],
+
+
+"Dal Tadka": [ "Yellow Moong Dal (Split Green Gram)", 
+"Turmeric Powder", 
+"Tomatoes (Finely Chopped)", 
+"Green Chilies (Slit)", 
+"Ghee", 
+"Cumin Seeds (Jeera)", 
+"Asafoetida (Hing - Generous pinch)", 
+"Dry Red Chilies", 
+"Kashmiri Red Chili Powder (for the tadka color)", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Dal Makhani": [ "Whole Black Lentils (Urad Dal - Soaked)", 
+"Red Kidney Beans (Rajma - Small portion)", 
+"Tomatoes (Pureed)", 
+"Butter (White or Yellow)", 
+"Fresh Cream", 
+"Kashmiri Red Chili Powder", 
+"Garam Masala (No Onion/Garlic)", 
+"Kasuri Methi", 
+"Salt" ],
+
+"Rajma": [ "Red Kidney Beans (Soaked & Boiled)", 
+"Tomatoes (Pureed)", 
+"Green Chilies (Minced)", 
+"Oil or Ghee", 
+"Cumin Seeds", 
+"Bay Leaf & Cinnamon Stick", 
+"Turmeric & Red Chili Powder", 
+"Coriander Powder", 
+"Amchur (Mango Powder)", 
+"Kasuri Methi", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Chole": [ "Chickpeas (Kabuli Chana - Soaked & Boiled)", 
+"Tea Bag (while boiling for color - optional)", 
+"Tomatoes (Pureed)", 
+"Oil", 
+"Cumin Seeds", 
+"Cinnamon & Black Cardamom", 
+"Amchur (Mango Powder - for tanginess)", 
+"Chole Masala (Jain approved/homemade)", 
+"Kashmiri Red Chili Powder", 
+"Black Salt (Kala Namak - for authentic flavor)", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Jain Veg Biryani": [ "Basmati Rice (Parboiled with Whole Spices)", 
+"Raw Banana (Cubed and Fried/Sautéed)", 
+"Mixed Vegetables (Peas, French Beans, Cauliflower)", 
+"Tomato Puree", 
+"Yogurt (Curd)", 
+"Ghee", 
+"Saffron (Kesar) soaked in Milk", 
+"Biryani Masala (Jain - No Onion/Garlic)", 
+"Kashmiri Red Chili Powder", 
+"Turmeric Powder", 
+"Fresh Mint & Cilantro Leaves", 
+"Salt" ],
+
+"Vegetable Pulao": [ "Basmati Rice", 
+"Green Peas", 
+"French Beans", 
+"Sweet Corn Kernels", 
+"Ghee or Oil", 
+"Cumin Seeds (Jeera)", 
+"Whole Spices (Cinnamon, Cloves, Cardamom)", 
+"Green Chilies (Slit)", 
+"Water", 
+"Salt" ],
+
+"Lemon Rice": [ "Cooked Rice (Chilled or Leftover)", 
+"Lemon Juice", 
+"Peanuts (Roasted)", 
+"Oil", 
+"Mustard Seeds", 
+"Urad Dal & Chana Dal", 
+"Green Chilies", 
+"Curry Leaves", 
+"Turmeric Powder (for the bright yellow color)", 
+"Asafoetida (Hing)", 
+"Fresh Cilantro", 
+"Salt" ],
+
+
+"Jeera Rice": [ "Basmati Rice", 
+"Cumin Seeds (Jeera - Generous amount)", 
+"Ghee", 
+"Bay Leaf (Tejpatta)", 
+"Green Chilies (Optional)", 
+"Fresh Cilantro (for garnish)", 
+"Salt" ],
+
+"Coconut Rice": [ "Cooked Basmati or Sona Masuri Rice", 
+"Fresh Grated Coconut", 
+"Ghee or Coconut Oil", 
+"Mustard Seeds", 
+"Urad Dal & Chana Dal", 
+"Dry Red Chilies", 
+"Curry Leaves", 
+"Cashew Nuts (Broken)", 
+"Asafoetida (Hing)", 
+"Salt" ],
+
+"Tamarind Rice": [ "Cooked Rice", 
+"Tamarind Pulp", 
+"Peanuts (Roasted)", 
+"Jaggery (Gud - A small piece)", 
+"Sesame Oil", 
+"Mustard Seeds", 
+"Turmeric Powder", 
+"Puliogare Powder (Jain friendly/Homemade with Fenugreek & Chilies)", 
+"Curry Leaves", 
+"Salt" ],
+
+"Vagharelo Bhaat": [ "Leftover Rice", 
+"Yogurt (Curd - Whisked)", 
+"Oil or Ghee", 
+"Mustard Seeds & Cumin Seeds", 
+"Green Chilies", 
+"Curry Leaves", 
+"Turmeric & Red Chili Powder", 
+"Asafoetida (Hing)", 
+"Fresh Cilantro", 
+"Salt" ],
+
+"Kesar Dry Fruit Pulao": [ "Basmati Rice", 
+"Saffron (Kesar) strands", 
+"Warm Milk (to soak saffron)", 
+"Cashews, Almonds, and Raisins", 
+"Ghee", 
+"Cardamom", 
+"Cinnamon, and Cloves", 
+"Sugar (A tiny pinch to enhance the saffron)", 
+"Salt" ],
+
+"Paneer Tawa Pulao": [ "Cooked Rice", 
+"Paneer Cubes (Small)", 
+"Capsicum (Bell Peppers - Chopped)", 
+"Tomatoes (Finely Chopped)", 
+"Butter", 
+"Pav Bhaji Masala (Jain - No Onion/Garlic)", 
+"Kashmiri Red Chili Powder", 
+"Lemon Juice", 
+"Fresh Cilantro", 
+"Salt" ]
+
+  };
+  
+  /* MODAL */
+  function openModal(e, item){
+    e.stopPropagation();
+  
+    if(!recipes[item]) return;
+  
+    modal.style.display = "flex";
+    modalTitle.innerText = item;
+    modalList.innerHTML = "";
+  
+    recipes[item].forEach(ing => {
+      modalList.innerHTML += `<li>${ing}</li>`;
+    });
+  
+    recipeLink.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent(item + " jain recipe");
+  }
+  
+  function closeModal(){
+    modal.style.display = "none";
+  }
+  </script>
+  
+
+</body>
+</html>

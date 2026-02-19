@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kitchen Rush – Pro Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --accent:#ff6f00;
+  --success:#2e7d32;
+  --danger:#d32f2f;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#fff8e1,#ffe082);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.game{
+  width:390px;
+  background:white;
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+  text-align:center;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0);}
+  50%{ transform:translateY(-6px);}
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+  font-size:1.2rem;
+}
+
+.timer{
+  height:8px;
+  background:#eee;
+  border-radius:10px;
+  margin:14px 0;
+  overflow:hidden;
+}
+
+#timerBar{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,#ff9800,#ff5722);
+  transition:width 1s linear;
+}
+
+.order{
+  background:#fff3e0;
+  border-radius:20px;
+  padding:18px;
+  margin:14px 0;
+}
+
+.tag{
+  font-size:.7rem;
+  background:#ffe0b2;
+  display:inline-block;
+  padding:4px 14px;
+  border-radius:20px;
+  font-weight:700;
+}
+
+.plate{
+  height:60px;
+  background:#fafafa;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:2rem;
+  margin-bottom:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.item{
+  border:2px solid #eee;
+  border-radius:18px;
+  padding:16px;
+  cursor:pointer;
+  font-size:1.4rem;
+  transition:.15s;
+}
+
+.item:hover{
+  background:#fff3e0;
+  border-color:var(--accent);
+}
+
+.item:active{ transform:scale(.92); }
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:40px;
+  background:var(--accent);
+  color:white;
+  font-size:1.1rem;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+.combo{
+  color:var(--success);
+  font-weight:900;
+  font-size:1rem;
+  opacity:0;
+  transition:.3s;
+}
+
+.pulse{ animation:pulse .3s; }
+@keyframes pulse{
+  50%{ transform:scale(1.15);}
+}
+
+.shake{ animation:shake .3s; }
+@keyframes shake{
+  25%{ transform:translateX(-6px);}
+  75%{ transform:translateX(6px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="game" id="game">
+  <div class="stats">
+    ⭐ <span id="score">0</span>
+    <span class="combo" id="combo">🔥 COMBO!</span>
+  </div>
+
+  <div class="timer"><div id="timerBar"></div></div>
+
+  <div class="order" id="orderBox">
+    <h2>👋 Welcome Chef!</h2>
+    <p>Open the kitchen to start.</p>
+  </div>
+
+  <div class="plate" id="plate"></div>
+
+  <div class="grid">
+    <div class="item" onclick="add('roti','🫓')">🫓</div>
+    <div class="item" onclick="add('sabzi','🥦')">🥦</div>
+    <div class="item" onclick="add('dal','🥣')">🥣</div>
+    <div class="item" onclick="add('sweet','🍰')">🍰</div>
+  </div>
+
+  <button onclick="start()" id="btn">OPEN KITCHEN</button>
+  <div>
+    <br><a href="/index.html/" style="color:#e65100;font-weight:bold">🏠 Back to Home</a>
+    <br><a href="/GAME.html/" style="color:#e65100;font-weight:bold">🎮Back to Game</a>
+    </div>
+</div>
+
+
+<script>
+const orders=[
+ {name:"Veg Thali",diet:"Veg",items:["roti","sabzi","dal"]},
+ {name:"Jain Meal",diet:"Jain",items:["roti","dal"]},
+ {name:"Sweet Craving",diet:"Dessert",items:["sweet","sweet"]},
+ {name:"Quick Bite",diet:"Veg",items:["roti","sabzi"]}
+];
+
+let score=0,time=30,combo=0,plate=[],current,timer,active=false;
+
+function start(){
+ score=0;time=30;combo=0;plate=[];
+ active=true;
+ document.getElementById("btn").innerText="KITCHEN OPEN";
+ document.getElementById("score").innerText=score;
+ next();
+ clearInterval(timer);
+ timer=setInterval(()=>{
+  time--;
+  updateTimer();
+  if(time<=0) end();
+ },1000);
+}
+
+function updateTimer(){
+ const bar=document.getElementById("timerBar");
+ bar.style.width=(time/30*100)+"%";
+ bar.style.background=time<8?"#d32f2f":"linear-gradient(90deg,#ff9800,#ff5722)";
+}
+
+function next(){
+ plate=[];
+ document.getElementById("plate").innerHTML="";
+ current=orders[Math.floor(Math.random()*orders.length)];
+ document.getElementById("orderBox").innerHTML=`
+  <span class="tag">${current.diet}</span>
+  <h3>${current.name}</h3>
+  <p style="font-size:1.6rem">${current.items.map(i=>i=="roti"?"🫓":i=="sabzi"?"🥦":i=="dal"?"🥣":"🍰").join(" ")}</p>`;
+}
+
+function add(id,emoji){
+ if(!active) return;
+ plate.push(id);
+ const s=document.createElement("span");
+ s.textContent=emoji;
+ s.classList.add("pulse");
+ document.getElementById("plate").appendChild(s);
+
+ if(plate.length===current.items.length) check();
+}
+
+function check(){
+ const ok=[...plate].sort().join()===[...current.items].sort().join();
+ const g=document.getElementById("game");
+ if(ok){
+  combo++;
+  score+=10+(combo>=3?10:0);
+  time=Math.min(30,time+2);
+  document.getElementById("combo").style.opacity=combo>=3?1:0;
+  g.classList.add("pulse");
+ }else{
+  combo=0;
+  score=Math.max(0,score-5);
+  document.getElementById("combo").style.opacity=0;
+  g.classList.add("shake");
+ }
+ document.getElementById("score").innerText=score;
+ setTimeout(()=>{g.classList.remove("pulse","shake");next();},400);
+}
+
+function end(){
+ active=false;
+ clearInterval(timer);
+ document.getElementById("orderBox").innerHTML=`
+  <h2>🏁 Shift Complete</h2>
+  <p>Final Score: <b>${score}</b></p>`;
+ document.getElementById("btn").innerText="RETRY SHIFT";
+}
+</script>
+
+</body>
+</html>

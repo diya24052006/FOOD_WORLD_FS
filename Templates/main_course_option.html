@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Choose Your Food Type</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#fff3e0,#ffe082);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+/* DRAWER */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:white;
+  padding:25px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.2);
+  transition:.3s;
+  z-index:1000;
+}
+
+.drawer h3{
+  color:#e65100;
+  margin-bottom:20px;
+}
+
+.drawer a{
+  display:block;
+  padding:12px 0;
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+}
+
+.drawer a:hover{
+  color:#ff9800;
+}
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  z-index:900;
+}
+
+/* MENU BUTTON */
+.menu-btn{
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:white;
+  border:none;
+  font-size:22px;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+  z-index:1100;
+}
+
+/* MAIN BOX */
+.box{
+  background:white;
+  padding:40px 30px;
+  border-radius:20px;
+  width:100%;
+  max-width:500px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.box h1{
+  color:#e65100;
+  margin-bottom:10px;
+  font-size:1.8rem;
+}
+
+.box p{
+  color:#555;
+  margin-bottom:30px;
+}
+
+/* OPTIONS */
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 10px;
+  border-radius:15px;
+  background:#fff8f0;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  transition:.3s;
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  background:#ffecb3;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+footer{
+  margin-top:20px;
+  font-size:.85rem;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU BUTTON -->
+<button class="menu-btn" onclick="openDrawer()">☰</button>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>🥗 Food World</h3>
+  <a href="/index.html/">🏠 Home</a>
+  <a href="/GAME.html/">🎮 Games</a>
+  <a href="/Timer.html/">⏱️Set Timer</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- MAIN CONTENT -->
+<div class="box">
+  <h1>🍽️ What to eat?</h1>
+  <p>Select your food preference</p>
+
+  <div class="options">
+    <a href="/veg_maincourse.html/" class="card">🥦 Vegetarian</a>
+    <a href="/nonveg_maincourse.html/" class="card">🍗 Non-Veg</a>
+    <a href="/vegan_maincourse.html/" class="card">🌱 Vegan</a>
+    <a href="/jain_maincourse.html/" class="card">🕉️ Jain Food</a>
+  </div>
+</div>
+
+<footer>
+  What to Cook Today? • Food World
+</footer>
+
+<script>
+function openDrawer(){
+  drawer.style.left = "0";
+  overlay.style.display = "block";
+}
+
+function closeDrawer(){
+  drawer.style.left = "-260px";
+  overlay.style.display = "none";
+}
+</script>
+
+</body>
+</html>
